@@ -17,31 +17,36 @@
 
 ### Color Palette
 
+> Sincronizada con los tokens implementados en `src/style.css` (fuente de verdad).
+
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#78716C` | `--color-primary` |
-| On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#A8A29E` | `--color-secondary` |
-| Accent/CTA | `#D97706` | `--color-accent` |
-| Background | `#FAF5F2` | `--color-background` |
-| Foreground | `#0F172A` | `--color-foreground` |
-| Muted | `#F6F6F6` | `--color-muted` |
-| Border | `#EEEDED` | `--color-border` |
-| Destructive | `#DC2626` | `--color-destructive` |
-| Ring | `#78716C` | `--color-ring` |
+| Primary (taupe del logo) | `#a89272` | `--color-primary` |
+| Primary Dark | `#8a7458` | `--color-primary-dark` |
+| On Primary | `#ffffff` | `--color-on-primary` |
+| Accent/CTA (dorado) | `#9a6b2f` | `--color-accent` |
+| Background (crema) | `#faf5f2` | `--color-background` |
+| Surface | `#ffffff` | `--color-surface` |
+| Foreground (carbón) | `#1c1a17` | `--color-foreground` |
+| Foreground Soft | `#5c554d` | `--color-foreground-soft` |
+| Muted | `#f1eae3` | `--color-muted` |
+| Border | `#e5ded5` | `--color-border` |
+| Dark (secciones oscuras) | `#1c1a17` | `--color-dark` |
+| On Dark | `#f5f1ea` | `--color-on-dark` |
+| On Dark Soft | `#b8b0a4` | `--color-on-dark-soft` |
 
-**Color Notes:** Interior warm grey + gold accent
+**Color Notes:** Taupe cálido derivado del logo + acento dorado; siempre usar las custom properties `--color-*`, nunca hex sueltos.
 
 ### Typography
 
-- **Heading Font:** Cinzel
-- **Body Font:** Josefin Sans
-- **Mood:** real estate, luxury, elegant, sophisticated, property, premium
-- **Google Fonts:** [Cinzel + Josefin Sans](https://fonts.google.com/share?selection.family=Cinzel:wght@400;500;600;700|Josefin+Sans:wght@300;400;500;600;700)
+- **Heading Font:** Playfair Display (serif editorial; itálicas para énfasis)
+- **Body Font:** Inter
+- **Mood:** editorial, luxury, elegant, sophisticated, architecture, premium
+- **Google Fonts:** [Playfair Display + Inter](https://fonts.google.com/share?selection.family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500|Inter:wght@300;400;500;600)
 
 **CSS Import:**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
 ```
 
 ### Spacing Variables
@@ -76,8 +81,8 @@
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #D97706;
-  color: white;
+  background: var(--color-primary); /* #a89272 */
+  color: var(--color-on-primary);
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -93,8 +98,8 @@
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #78716C;
-  border: 2px solid #78716C;
+  color: var(--color-foreground); /* #1c1a17 */
+  border: 2px solid var(--color-foreground);
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -107,7 +112,7 @@
 
 ```css
 .card {
-  background: #FAF5F2;
+  background: var(--color-background); /* #faf5f2 */
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -126,16 +131,16 @@
 ```css
 .input {
   padding: 12px 16px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--color-border); /* #e5ded5 */
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 200ms ease;
 }
 
 .input:focus {
-  border-color: #78716C;
+  border-color: var(--color-primary); /* #a89272 */
   outline: none;
-  box-shadow: 0 0 0 3px #78716C20;
+  box-shadow: 0 0 0 3px #a8927233;
 }
 ```
 
