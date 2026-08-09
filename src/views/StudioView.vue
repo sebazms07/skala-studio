@@ -8,10 +8,14 @@ const { t, tm, rt } = useI18n()
 const root = ref(null)
 useReveal(root)
 
+import heroImg from '../assets/projects/cafe-las-hermosas/01-exterior.jpg'
+
+// Cifras confirmadas por el cliente en la revisión de contenidos (julio 2026)
 const stats = [
-  { value: '48+', key: 'studio.statsProjects' },
-  { value: '8', key: 'studio.statsYears' },
-  { value: '5', key: 'studio.statsCities' },
+  { value: '20+', key: 'studio.statsDesigned' },
+  { value: '9+', key: 'studio.statsBuilt' },
+  { value: '2', key: 'studio.statsDevelopments' },
+  { value: '4', key: 'studio.statsYears' },
 ]
 </script>
 
@@ -26,13 +30,23 @@ const stats = [
 
     <div class="container">
       <div class="media img-frame" data-clip>
-        <img
-          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=80"
-          :alt="t('studio.title')"
-          data-parallax="8"
-        />
+        <img :src="heroImg" :alt="t('studio.title')" data-parallax="8" />
       </div>
     </div>
+
+    <section class="container manifesto">
+      <p class="label" data-reveal>{{ t('studio.manifestoLabel') }}</p>
+      <div class="manifesto__body">
+        <p
+          v-for="(p, i) in tm('studio.manifesto')"
+          :key="i"
+          class="manifesto__p"
+          :data-reveal="0.05 + i * 0.04"
+        >
+          {{ rt(p) }}
+        </p>
+      </div>
+    </section>
 
     <section class="container philosophy">
       <div>
@@ -101,6 +115,29 @@ const stats = [
   scale: 1.12;
 }
 
+.manifesto {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+}
+
+.manifesto__body {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 62ch;
+}
+
+.manifesto__p {
+  font-size: var(--text-lg);
+  color: var(--color-foreground-soft);
+}
+
+.manifesto__p:first-child {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-foreground);
+}
+
 .philosophy {
   display: grid;
   gap: var(--space-4);
@@ -149,8 +186,8 @@ const stats = [
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4) var(--space-3);
   margin-top: var(--space-6);
 }
 
@@ -182,8 +219,16 @@ const stats = [
 }
 
 @media (min-width: 900px) {
+  .manifesto {
+    grid-template-columns: 1fr 2.4fr;
+  }
+
   .philosophy {
     grid-template-columns: 1fr 1.2fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .values {

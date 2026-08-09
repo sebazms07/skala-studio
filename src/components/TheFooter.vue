@@ -10,6 +10,7 @@ const links = [
   { to: '/proyectos', key: 'nav.projects' },
   { to: '/servicios', key: 'nav.services' },
   { to: '/personalizador', key: 'nav.customize' },
+  { to: '/diagnostico', key: 'nav.diagnostic' },
   { to: '/estudio', key: 'nav.studio' },
   { to: '/contacto', key: 'nav.contact' },
 ]
@@ -53,7 +54,7 @@ const links = [
       <p class="footer__wordmark" aria-hidden="true">skala studio</p>
 
       <div class="footer__bottom">
-        <span>© {{ year }} Skala Studio</span>
+        <span>© {{ year }} {{ t('footer.company') }}</span>
         <span>{{ t('footer.rights') }}</span>
       </div>
     </div>

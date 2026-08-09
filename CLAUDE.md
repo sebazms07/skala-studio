@@ -52,9 +52,10 @@ src/
 ├── main.js                 # createApp + router + i18n
 ├── App.vue                 # layout: Preloader, Navbar, RouterView (transición cortina GSAP), Footer
 ├── style.css               # design tokens + reset + utilidades globales
-├── router/index.js         # 7 rutas, todas lazy; scrollBehavior top
+├── router/index.js         # 8 rutas, todas lazy; scrollBehavior top
 ├── i18n/                    # index.js + es.json + en.json  (fuente de TODOS los textos)
-├── data/projects.js        # 6 proyectos placeholder (Instagram) + getProject/getAdjacent
+├── data/projects.js        # 9 proyectos reales del cliente (6 publicados) + getProject/getAdjacent
+├── assets/projects/<slug>/ # fotos del cliente optimizadas (1600 px, JPEG q62)
 ├── composables/
 │   ├── useLenis.js         # smooth scroll global (initLenis, scrollToTop, stop/start)
 │   ├── useReveal.js        # GSAP ScrollTrigger por vista con gsap.context + cleanup
@@ -70,12 +71,12 @@ src/
 │   └── configurator/       # KitchenScene.vue (canvas + fallback) + ConfigPanel.vue (controles)
 ├── lib/kitchen/            # lógica pura del configurador (ver sección propia)
 └── views/                  # HomeView, ProjectsView, ProjectDetailView, ServicesView,
-                            # StudioView, ContactView, KitchenConfiguratorView
+                            # StudioView, ContactView, KitchenConfiguratorView, DiagnosticView
 ```
 
 ### Rutas (`router/index.js`)
 `/` Home · `/proyectos` · `/proyectos/:slug` (detalle) · `/servicios` · `/personalizador` (configurador) ·
-`/estudio` · `/contacto` · `*` → redirect a `/`. **Todas lazy** (`() => import()`).
+`/diagnostico` · `/estudio` · `/contacto` · `*` → redirect a `/`. **Todas lazy** (`() => import()`).
 
 ---
 
@@ -161,12 +162,26 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
 - **Three.js:** `PCFSoftShadowMap` está deprecado → usar `PCFShadowMap`. Disponer SIEMPRE geometrías, materiales y
   texturas en teardown (ya implementado en `dispose()`), y `gsap.killTweensOf` de la cámara.
 - **FOV móvil:** en portrait el FOV horizontal se estrecha; `useKitchenScene` sube el FOV vertical a 58 cuando `w/h < 0.9`.
-- **Datos placeholder:** proyectos (`data/projects.js`, imágenes Unsplash), email `hola@skalastudio.com` y dirección
-  de Contacto son de relleno — reemplazar por los reales.
+- **Fotos de proyecto:** viven en `src/assets/projects/<slug>/` y se resuelven con `import.meta.glob` en
+  `data/projects.js` (así Vite las hashea y respeta el base path de producción). Al agregar fotos nuevas,
+  optimizarlas antes: `sips -Z 1600 -s format jpeg -s formatOptions 62`. Los originales del cliente pesan
+  hasta 8 MB cada uno y **no** deben entrar al repo.
+- **Proyectos sin publicar:** `data/projects.js` incluye fichas con `published: false` (Serenus, Dra. Daniela
+  Acosta, Foret) — tienen texto pero el cliente aún no envió fotos. `projects` exporta solo los publicados;
+  `allProjects` los incluye a todos.
+- **Barra de navegación:** con 6 ítems + selector de idioma + CTA, el menú horizontal solo cabe desde
+  **1120 px** (antes 900). Si se agrega otro ítem, revisar ese breakpoint en `TheNavbar.vue`.
+- **Índice de tipos en Contacto:** el configurador prellena `contact.form.types[4]` ("Diseño de mobiliario").
+  Si se reordena esa lista en los JSON, actualizar el índice en `ContactView.vue`.
 
 ---
 
 ## Pendientes / ideas
-- Reemplazar imágenes y fichas de proyectos por los renders reales del estudio.
+- **Cuestionarios del Diagnóstico de diseño:** las 3 tarjetas de `/diagnostico` esperan las URLs de Typeform
+  del cliente (constante `forms` en `DiagnosticView.vue`). Sin URL muestran "Disponible muy pronto".
+- **Fotos que faltan:** Serenus, Dra. Daniela Acosta, Foret y Oficinas Dragon Jar (este último ni siquiera
+  tiene ficha). También faltan las fotos del estudio y el equipo, y los logos de clientes para reemplazar
+  la sección de valores por "Algunos de nuestros clientes".
+- **Café Laureles:** las fotos entregadas son tomas de celular en obra, varias con un dedo en el encuadre;
+  se publicaron solo 4. Conviene pedir una sesión nueva.
 - Conectar el formulario de Contacto a un backend real (Formspree / API) — hoy solo simula el envío.
-- Actualizar email y dirección reales.

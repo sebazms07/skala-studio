@@ -16,6 +16,18 @@ useReveal(root)
 const project = computed(() => getProject(props.slug))
 const adjacent = computed(() => getAdjacent(props.slug))
 
+const subtitle = computed(() => {
+  const s = project.value?.subtitle
+  return s ? s[locale.value] || s.es : ''
+})
+
+/* Las fichas del cliente vienen en varios párrafos separados por línea en blanco */
+const paragraphs = computed(() => {
+  const d = project.value?.desc
+  if (!d) return []
+  return (d[locale.value] || d.es).split('\n\n')
+})
+
 if (!getProject(props.slug)) {
   router.replace('/proyectos')
 }
@@ -30,6 +42,7 @@ if (!getProject(props.slug)) {
       <h1 class="title">
         <SplitText :text="project.name" tag="span" :delay="0.2" />
       </h1>
+      <p v-if="subtitle" class="subtitle" data-reveal="0.1">{{ subtitle }}</p>
     </header>
 
     <div class="container">
@@ -52,13 +65,15 @@ if (!getProject(props.slug)) {
           <dt>{{ t('projects.detail.category') }}</dt>
           <dd>{{ t(`projects.categories.${project.category}`) }}</dd>
         </div>
-        <div>
+        <div v-if="project.area">
           <dt>{{ t('projects.detail.area') }}</dt>
           <dd>{{ project.area }}</dd>
         </div>
       </dl>
 
-      <p class="desc" data-reveal="0.1">{{ project.desc[locale] || project.desc.es }}</p>
+      <div class="desc">
+        <p v-for="(p, i) in paragraphs" :key="i" :data-reveal="0.1 + i * 0.04">{{ p }}</p>
+      </div>
     </div>
 
     <div class="container gallery">
@@ -100,7 +115,13 @@ if (!getProject(props.slug)) {
 
 .title {
   font-size: var(--text-hero);
-  margin-block: var(--space-3) var(--space-4);
+  margin-block: var(--space-3) var(--space-2);
+}
+
+.subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-foreground-soft);
+  margin-bottom: var(--space-4);
 }
 
 .cover {
@@ -138,10 +159,20 @@ if (!getProject(props.slug)) {
 }
 
 .desc {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 46ch;
+}
+
+.desc p {
+  color: var(--color-foreground-soft);
+}
+
+.desc p:first-child {
   font-size: var(--text-xl);
   font-family: var(--font-display);
   line-height: 1.5;
-  max-width: 30ch;
+  color: var(--color-foreground);
 }
 
 .gallery {

@@ -16,7 +16,7 @@ onMounted(() => {
   // Prellenado desde el configurador de cocina (/personalizador)
   if (typeof route.query.config === 'string' && route.query.config) {
     form.message = `${t('configurator.quoteIntro')}\n\n${route.query.config}`
-    form.type = rt(tm('contact.form.types')[2]) // Mobiliario a medida
+    form.type = rt(tm('contact.form.types')[4]) // "Diseño de mobiliario"
   }
 })
 const errors = reactive({ name: '', email: '', message: '' })
@@ -54,7 +54,19 @@ function submit() {
       <aside class="info" data-reveal="0.15">
         <div class="info__block">
           <h2 class="info__heading">{{ t('contact.emailLabel') }}</h2>
-          <a href="mailto:hola@skalastudio.com" class="link-line info__big">hola@skalastudio.com</a>
+          <a href="mailto:skalastudio.sk@gmail.com" class="link-line info__big"
+            >skalastudio.sk{{ '@' }}gmail.com</a
+          >
+        </div>
+        <div class="info__block">
+          <h2 class="info__heading">{{ t('contact.phoneLabel') }}</h2>
+          <a
+            href="https://wa.me/573218571671"
+            target="_blank"
+            rel="noopener"
+            class="link-line info__big"
+            >+57 321 857 1671</a
+          >
         </div>
         <div class="info__block">
           <h2 class="info__heading">{{ t('contact.follow') }}</h2>
@@ -63,12 +75,8 @@ function submit() {
             target="_blank"
             rel="noopener"
             class="link-line"
-            >Instagram — @skalastudio.sk</a
+            >Instagram — {{ '@' }}skalastudio.sk</a
           >
-        </div>
-        <div class="info__block">
-          <h2 class="info__heading">{{ t('contact.visitLabel') }}</h2>
-          <p>{{ t('contact.address') }}</p>
         </div>
       </aside>
 
@@ -146,7 +154,7 @@ function submit() {
             </motion.button>
           </motion.form>
 
-          <motion.p
+          <motion.div
             v-else
             key="success"
             class="success"
@@ -155,8 +163,9 @@ function submit() {
             :animate="{ opacity: 1, y: 0 }"
             :transition="{ duration: 0.5, ease: 'easeOut' }"
           >
-            {{ t('contact.form.success') }}
-          </motion.p>
+            <p class="success__title">{{ t('contact.form.successTitle') }}</p>
+            <p class="success__text">{{ t('contact.form.success') }}</p>
+          </motion.div>
         </AnimatePresence>
       </div>
     </div>
@@ -273,9 +282,18 @@ function submit() {
 }
 
 .success {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 46ch;
+}
+
+.success__title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  max-width: 26ch;
+}
+
+.success__text {
+  color: var(--color-foreground-soft);
 }
 
 @media (min-width: 900px) {
