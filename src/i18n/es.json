@@ -3,10 +3,11 @@
     "home": "Inicio",
     "projects": "Proyectos",
     "services": "Servicios",
-    "studio": "Estudio",
+    "studio": "Nuestra esencia",
     "customize": "Personaliza",
+    "diagnostic": "Diagnóstico de diseño",
     "contact": "Contacto",
-    "cta": "Hablemos"
+    "cta": "Agenda una asesoría"
   },
   "configurator": {
     "title": "Diseña tu cocina",
@@ -66,61 +67,133 @@
     "title1": "Revolucionamos",
     "title2": "la forma",
     "title3": "de habitar",
-    "subtitle": "Diseño interior, arquitectura y mobiliario a medida. Creamos espacios que cuentan tu historia.",
+    "subtitle": "Arquitectura · Interiorismo · Carpintería arquitectónica · Diseño de mobiliario · Diseño de iluminación · Visualización arquitectónica · Gestión y ejecución de proyectos",
     "cta": "Ver proyectos",
-    "cta2": "Hablemos",
+    "cta2": "Agenda una asesoría",
     "scroll": "Desliza para explorar"
   },
   "home": {
     "introLabel": "El estudio",
     "introTitle": "Espacios pensados para vivirse",
-    "introText": "En Skala Studio unimos arquitectura, interiorismo y mobiliario a medida en un solo proceso. Cada proyecto nace de escuchar cómo vives, para diseñar espacios funcionales, cálidos y atemporales.",
+    "introText": [
+      "En Skala Studio entendemos que la arquitectura va mucho más allá de construir o diseñar espacios; se trata de transformar la manera en que las personas viven, trabajan y experimentan su día a día.",
+      "Integramos arquitectura, interiorismo, carpintería arquitectónica, diseño de mobiliario e iluminación en un solo proceso, creando proyectos coherentes en los que cada detalle tiene un propósito."
+    ],
     "introLink": "Conoce el estudio",
-    "servicesLabel": "Qué hacemos",
-    "servicesTitle": "Tres disciplinas, una visión",
+    "servicesLabel": "Nuestros servicios",
+    "servicesTitle": "Arquitectura, diseño de interiores, carpintería arquitectónica, remodelaciones, diseño de mobiliario e iluminación, gestión y ejecución de proyectos.",
     "featuredLabel": "Proyectos destacados",
-    "featuredTitle": "Trabajo reciente",
+    "featuredTitle": "Cada espacio tiene el poder de transformar la vida de quienes lo habitan",
+    "featuredText": "Explora proyectos donde la arquitectura, el diseño y cada detalle se unen para crear experiencias.",
     "featuredLink": "Todos los proyectos",
-    "ctaTitle": "¿Tienes un proyecto en mente?",
-    "ctaText": "Conversemos sobre cómo transformar tu espacio.",
-    "ctaButton": "Hablemos",
+    "ctaTitle": "No solo diseñamos espacios, transformamos la manera en que los habitas",
+    "ctaText": "Creamos proyectos donde el diseño, la funcionalidad y la estética se unen para dar vida a espacios que elevan tu calidad de vida. Cada detalle está pensado para que disfrutes una experiencia única, hecha a tu medida.",
+    "ctaButton": "Agenda una asesoría",
     "marquee": "Diseño interior · Arquitectura · Mobiliario a medida ·"
   },
   "services": {
     "title": "Servicios",
-    "subtitle": "Acompañamos cada etapa del proyecto, del concepto a la entrega.",
+    "subtitle": "Diseñamos, desarrollamos y materializamos cada proyecto de manera integral, convirtiendo una idea en un espacio pensado para transformar la forma en que lo habitan.",
+    "scope": "Alcance del servicio",
     "interior": {
       "name": "Diseño Interior",
-      "desc": "Interiorismo integral para hogares y espacios comerciales: distribución, materialidad, iluminación y estilismo que reflejan tu identidad.",
-      "points": ["Concepto y moodboard", "Renders fotorrealistas", "Selección de materiales y mobiliario", "Dirección de obra interior"]
+      "short": "Espacios residenciales, comerciales y del sector salud donde la arquitectura, el interiorismo y la iluminación se integran en un solo lenguaje.",
+      "desc": "Diseñamos espacios residenciales, comerciales y del sector salud donde la arquitectura, el interiorismo, la carpintería arquitectónica y el diseño de iluminación se integran para crear ambientes funcionales, atemporales y llenos de identidad.",
+      "points": [
+        "Concepto creativo y diseño interior",
+        "Moodboard y propuesta conceptual",
+        "Distribución y optimización de espacios",
+        "Diseño de iluminación",
+        "Carpintería arquitectónica a medida",
+        "Diseño de mobiliario personalizado",
+        "Selección de materiales, acabados y especificaciones",
+        "Modelado y renders fotorrealistas",
+        "Planos técnicos para construcción",
+        "Acompañamiento y dirección en la ejecución"
+      ]
     },
     "architecture": {
-      "name": "Arquitectura",
-      "desc": "Proyectos arquitectónicos residenciales y comerciales, desde el anteproyecto hasta la supervisión de obra, con enfoque en luz, contexto y eficiencia.",
-      "points": ["Anteproyecto y diseño", "Documentación técnica", "Gestión de permisos", "Supervisión de obra"]
+      "name": "Desarrollo de proyectos arquitectónicos",
+      "short": "Proyectos sólidos desde su concepción hasta su lanzamiento, integrando arquitectura, estrategia y comunicación.",
+      "desc": "Concebimos proyectos arquitectónicos que trascienden el diseño. Integramos arquitectura, estrategia y comunicación para desarrollar proyectos sólidos desde su concepción hasta su lanzamiento. Nuestro proceso abarca el diseño arquitectónico, el desarrollo técnico, el licenciamiento y la creación de una identidad visual que permita presentar y comercializar cada proyecto con coherencia y valor.",
+      "points": [
+        "Conceptualización y diseño arquitectónico",
+        "Anteproyecto y desarrollo del proyecto",
+        "Documentación técnica",
+        "Gestión y acompañamiento en licenciamiento",
+        "Renders y visualización arquitectónica",
+        "Identidad visual del proyecto",
+        "Diseño de brochure y material comercial"
+      ]
     },
     "furniture": {
-      "name": "Mobiliario a medida",
-      "desc": "Diseñamos y fabricamos piezas únicas que se adaptan milimétricamente a tu espacio: cocinas, closets, centros de entretenimiento y muebles especiales.",
-      "points": ["Diseño personalizado", "Maderas y acabados premium", "Fabricación propia", "Instalación profesional"]
+      "name": "Diseño de mobiliario y carpintería arquitectónica",
+      "short": "Piezas concebidas a medida para complementar la arquitectura y el interiorismo de cada proyecto.",
+      "desc": "Diseñamos mobiliario que nace para complementar la arquitectura y el interiorismo de cada proyecto. Cada pieza es concebida a medida, seleccionando cuidadosamente proporciones, materiales, maderas, textiles y acabados para lograr espacios armónicos, funcionales y con una identidad única.",
+      "points": [
+        "Diseño de mobiliario personalizado",
+        "Sofás, poltronas y puffs",
+        "Bench y recibidores",
+        "Mesas de comedor, centro y auxiliares",
+        "Bibliotecas, estudios y escritorios",
+        "Mobiliario para espacios comerciales",
+        "Selección de maderas, textiles y materiales",
+        "Especificación de acabados y herrajes",
+        "Modelado y visualización 3D",
+        "Acompañamiento en fabricación"
+      ]
     },
-    "processLabel": "Cómo trabajamos",
+    "processLabel": "Nuestra metodología",
     "processTitle": "Nuestro proceso",
     "process": [
-      { "name": "Escuchar", "desc": "Conocemos tu estilo de vida, necesidades y presupuesto en una primera reunión." },
-      { "name": "Conceptualizar", "desc": "Desarrollamos el concepto de diseño con planos, paletas y renders 3D." },
-      { "name": "Materializar", "desc": "Coordinamos obra, fabricación de mobiliario y proveedores con supervisión constante." },
-      { "name": "Entregar", "desc": "Instalamos, estilizamos y entregamos tu espacio listo para vivirse." }
+      {
+        "name": "Escuchar",
+        "desc": "Comprendemos tu visión, tus necesidades y la esencia de tu proyecto."
+      },
+      {
+        "name": "Diseñar",
+        "desc": "Integramos arquitectura, interiorismo y detalle en una propuesta única."
+      },
+      {
+        "name": "Materializar",
+        "desc": "Coordinamos cada etapa para convertir el diseño en realidad."
+      },
+      {
+        "name": "Habitar",
+        "desc": "Entregamos un espacio pensado para inspirar, funcionar y perdurar."
+      }
     ]
   },
+  "diagnostic": {
+    "title": "Diagnóstico de diseño",
+    "subtitle": "Antes de diseñar, escuchamos. Responde el cuestionario que corresponda a tu proyecto y llegaremos a la primera reunión entendiendo cómo vives, qué necesitas y hacia dónde quieres llevar tu espacio.",
+    "intro": "Toma unos minutos y no tiene costo. Con tus respuestas preparamos una propuesta de acompañamiento hecha a la medida de tu proyecto.",
+    "start": "Comenzar cuestionario",
+    "soon": "Disponible muy pronto",
+    "types": {
+      "residential": {
+        "name": "Proyectos residenciales",
+        "desc": "Casas y apartamentos: remodelaciones, interiorismo integral y mobiliario a medida para el lugar donde transcurre tu vida."
+      },
+      "health": {
+        "name": "Consultorios y espacios de salud",
+        "desc": "Consultorios, centros médicos y estéticos donde la experiencia del paciente y la normativa técnica pesan tanto como el diseño."
+      },
+      "commercial": {
+        "name": "Proyectos comerciales",
+        "desc": "Cafés, tiendas y oficinas: espacios que representan tu marca y acompañan la operación del negocio."
+      }
+    }
+  },
   "projects": {
-    "title": "Proyectos",
+    "title": "Nuestros proyectos",
     "subtitle": "Una selección de espacios que hemos imaginado y construido.",
     "all": "Todos",
     "categories": {
-      "architecture": "Arquitectura",
-      "interior": "Interiores",
-      "commercial": "Comercial"
+      "health": "Espacios médicos",
+      "commercial": "Comercial",
+      "architecture": "Arquitectura integral",
+      "residential": "Residencial"
     },
     "view": "Ver proyecto",
     "detail": {
@@ -134,20 +207,41 @@
     }
   },
   "studio": {
-    "title": "El estudio",
+    "title": "Nuestra esencia",
     "heroText": "Somos un estudio de arquitectura y diseño que cree que los espacios transforman la vida de quienes los habitan.",
-    "philosophyLabel": "Filosofía",
-    "philosophyTitle": "Revolucionamos la forma de habitar",
-    "philosophyText": "Cada proyecto es una oportunidad de repensar cómo se vive un espacio. Diseñamos desde la empatía: observamos rutinas, luz, materiales y emociones para crear lugares honestos, funcionales y bellos que envejecen bien.",
-    "values": [
-      { "name": "Diseño con propósito", "desc": "Nada es decorativo por accidente: cada decisión responde a cómo vives." },
-      { "name": "Artesanía y precisión", "desc": "Del plano al milímetro del mueble, cuidamos cada detalle de la ejecución." },
-      { "name": "Materiales honestos", "desc": "Maderas, piedras y texturas naturales que aportan calidez y permanencia." },
-      { "name": "Cercanía", "desc": "Acompañamos y comunicamos cada etapa; tu proyecto también es nuestro." }
+    "manifestoLabel": "Quiénes somos",
+    "manifesto": [
+      "En Skala Studio entendemos que la arquitectura va mucho más allá de construir o diseñar espacios; se trata de transformar la manera en que las personas viven, trabajan y experimentan su día a día.",
+      "Integramos arquitectura, interiorismo, carpintería arquitectónica, diseño de mobiliario e iluminación en un solo proceso, creando proyectos coherentes en los que cada detalle tiene un propósito.",
+      "Creemos que cada espacio es importante porque es el escenario donde transcurre la vida: donde una familia comparte alrededor de la cocina, donde encontramos descanso al final del día, donde nacen nuevas ideas, donde crecen los negocios y donde se hacen realidad los sueños de quienes confían en nosotros.",
+      "Por eso, antes de diseñar, escuchamos. Comprendemos tu estilo de vida, tus necesidades y tus aspiraciones para crear espacios funcionales, cálidos, atemporales y profundamente personales.",
+      "Más que entregar un proyecto, nuestro propósito es materializar tus sueños en lugares que aporten bienestar, generen valor y mejoren tu calidad de vida, porque creemos que un buen diseño tiene el poder de transformar la forma en que habitamos el mundo."
     ],
-    "statsProjects": "Proyectos entregados",
-    "statsYears": "Años de experiencia",
-    "statsCities": "Ciudades"
+    "philosophyLabel": "Nuestra visión",
+    "philosophyTitle": "Mejoramos la calidad de vida a través de espacios diseñados con propósito",
+    "philosophyText": "En Skala concebimos espacios donde la arquitectura, el interiorismo y cada detalle trabajan en armonía para mejorar la vida de quienes los habitan.",
+    "values": [
+      {
+        "name": "Diseño con propósito",
+        "desc": "Nada es decorativo por accidente: cada decisión responde a cómo vives."
+      },
+      {
+        "name": "Artesanía y precisión",
+        "desc": "Del plano al milímetro del mueble, cuidamos cada detalle de la ejecución."
+      },
+      {
+        "name": "Materiales honestos",
+        "desc": "Maderas, piedras y texturas naturales que aportan calidez y permanencia."
+      },
+      {
+        "name": "Cercanía",
+        "desc": "Acompañamos y comunicamos cada etapa; tu proyecto también es nuestro."
+      }
+    ],
+    "statsDesigned": "Proyectos diseñados",
+    "statsBuilt": "Proyectos ejecutados",
+    "statsDevelopments": "Proyectos inmobiliarios",
+    "statsYears": "Años de experiencia"
   },
   "contact": {
     "title": "Hablemos de tu proyecto",
@@ -159,25 +253,34 @@
       "emailPh": "tu{'@'}correo.com",
       "type": "Tipo de proyecto",
       "typePh": "Selecciona una opción",
-      "types": ["Diseño interior", "Arquitectura", "Mobiliario a medida", "Proyecto integral"],
+      "types": [
+        "Arquitectura",
+        "Diseño de interiores",
+        "Carpintería arquitectónica",
+        "Remodelaciones",
+        "Diseño de mobiliario",
+        "Diseño de iluminación",
+        "Gestión y ejecución de proyectos"
+      ],
       "message": "Mensaje",
       "messagePh": "Cuéntanos sobre tu espacio, tiempos y presupuesto aproximado…",
       "submit": "Enviar mensaje",
       "sending": "Enviando…",
-      "success": "¡Gracias! Tu mensaje fue enviado. Te contactaremos pronto.",
+      "successTitle": "El primer paso es conocernos.",
+      "success": "Nos comunicaremos contigo para coordinar una reunión personalizada, presencial o virtual, donde hablaremos sobre tu proyecto, tus necesidades y la mejor manera de hacerlo realidad.",
       "required": "Este campo es obligatorio",
       "emailInvalid": "Ingresa un correo válido"
     },
     "infoLabel": "Contacto",
     "follow": "Síguenos",
     "emailLabel": "Escríbenos",
-    "visitLabel": "Visítanos",
-    "address": "Av. Principal 123, Ciudad"
+    "phoneLabel": "Llámanos o escríbenos por WhatsApp"
   },
   "footer": {
     "tagline": "Revolucionamos la forma de habitar.",
     "nav": "Navegación",
     "social": "Social",
+    "company": "Skala Studio Arquitectura S.A.S.",
     "rights": "Todos los derechos reservados."
   },
   "common": {

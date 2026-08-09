@@ -7,19 +7,14 @@ const { t, tm, rt } = useI18n()
 const root = ref(null)
 useReveal(root)
 
+import interiorImg from '../assets/projects/casa-natura/01-sala.jpg'
+import architectureImg from '../assets/projects/haltia/01-fachada.jpg'
+import furnitureImg from '../assets/projects/consultorio-camila-galeano/01-recepcion.jpg'
+
 const services = [
-  {
-    key: 'interior',
-    img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=80',
-  },
-  {
-    key: 'architecture',
-    img: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=80',
-  },
-  {
-    key: 'furniture',
-    img: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1400&q=80',
-  },
+  { key: 'interior', img: interiorImg },
+  { key: 'architecture', img: architectureImg },
+  { key: 'furniture', img: furnitureImg },
 ]
 </script>
 
@@ -44,6 +39,7 @@ const services = [
         <span class="service__num" data-reveal>0{{ i + 1 }}</span>
         <h2 class="service__name" data-reveal="0.05">{{ t(`services.${s.key}.name`) }}</h2>
         <p class="service__desc" data-reveal="0.1">{{ t(`services.${s.key}.desc`) }}</p>
+        <p class="label service__scope" data-reveal="0.13">{{ t('services.scope') }}</p>
         <ul class="service__points" data-reveal="0.15">
           <li v-for="p in tm(`services.${s.key}.points`)" :key="rt(p)">{{ rt(p) }}</li>
         </ul>
@@ -125,6 +121,10 @@ const services = [
   color: var(--color-foreground-soft);
   max-width: 46ch;
   margin-bottom: var(--space-3);
+}
+
+.service__scope {
+  margin-bottom: var(--space-2);
 }
 
 .service__points {

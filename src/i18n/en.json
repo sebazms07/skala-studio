@@ -3,18 +3,19 @@
     "home": "Home",
     "projects": "Projects",
     "services": "Services",
-    "studio": "Studio",
+    "studio": "Our essence",
     "customize": "Customize",
+    "diagnostic": "Design diagnosis",
     "contact": "Contact",
-    "cta": "Let's talk"
+    "cta": "Book a consultation"
   },
   "configurator": {
     "title": "Design your kitchen",
-    "subtitle": "Explore layouts, materials and lighting in real time. Rotate the scene and create the kitchen you imagine; we build it.",
+    "subtitle": "Explore layouts, materials and lighting in real time. Spin the scene and build the kitchen you imagine; we make it real.",
     "hint": "Drag to rotate · Pinch or scroll to zoom",
     "layout": "Layout",
     "layouts": {
-      "linear": "Linear",
+      "linear": "Single wall",
       "l": "L-shaped",
       "u": "U-shaped",
       "island": "With island"
@@ -23,10 +24,10 @@
     "cabinetColors": {
       "beige": "Warm beige",
       "stone": "Natural stone",
-      "sage": "Grey green",
+      "sage": "Sage green",
       "moss": "Moss green",
       "terracotta": "Soft terracotta",
-      "charcoal": "Charcoal",
+      "charcoal": "Charcoal black",
       "honeyOak": "Honey oak",
       "walnut": "American walnut"
     },
@@ -34,11 +35,11 @@
     "finishes": { "matte": "Matte", "gloss": "Gloss" },
     "countertop": "Countertop",
     "countertops": {
-      "quartzWhite": "Milky white quartz",
+      "quartzWhite": "Milk white quartz",
       "cashmere": "Cashmere quartz",
       "marble": "Natural marble",
       "graphite": "Charcoal quartz",
-      "walnut": "Sealed walnut",
+      "walnut": "Coated walnut",
       "microcement": "Microcement"
     },
     "floor": "Floor",
@@ -59,68 +60,140 @@
     "reset": "Reset",
     "quote": "Request a quote",
     "quoteIntro": "Hi, I'd like a quote for a custom kitchen with this configuration:",
-    "webglFallback": "Your browser doesn't support interactive 3D. Write to us and we'll show you your kitchen on a video call."
+    "webglFallback": "Your browser doesn't support interactive 3D. Write to us and we'll walk you through your kitchen on a video call."
   },
   "hero": {
     "kicker": "Architecture & Design Studio",
-    "title1": "Reimagining",
+    "title1": "We revolutionize",
     "title2": "the way",
-    "title3": "we live",
-    "subtitle": "Interior design, architecture and custom furniture. We create spaces that tell your story.",
+    "title3": "we inhabit",
+    "subtitle": "Architecture · Interior design · Architectural joinery · Furniture design · Lighting design · Architectural visualization · Project management and delivery",
     "cta": "View projects",
-    "cta2": "Let's talk",
+    "cta2": "Book a consultation",
     "scroll": "Scroll to explore"
   },
   "home": {
     "introLabel": "The studio",
-    "introTitle": "Spaces designed to be lived in",
-    "introText": "At Skala Studio we bring together architecture, interior design and custom furniture in a single process. Every project starts by listening to how you live, to design functional, warm and timeless spaces.",
-    "introLink": "Meet the studio",
-    "servicesLabel": "What we do",
-    "servicesTitle": "Three disciplines, one vision",
+    "introTitle": "Spaces made to be lived in",
+    "introText": [
+      "At Skala Studio we understand that architecture goes far beyond building or designing spaces; it is about transforming the way people live, work and experience their day to day.",
+      "We bring architecture, interior design, architectural joinery, furniture design and lighting into a single process, creating coherent projects in which every detail has a purpose."
+    ],
+    "introLink": "About the studio",
+    "servicesLabel": "Our services",
+    "servicesTitle": "Architecture, interior design, architectural joinery, renovations, furniture and lighting design, project management and delivery.",
     "featuredLabel": "Featured projects",
-    "featuredTitle": "Recent work",
+    "featuredTitle": "Every space has the power to transform the lives of those who inhabit it",
+    "featuredText": "Explore projects where architecture, design and every detail come together to create experiences.",
     "featuredLink": "All projects",
-    "ctaTitle": "Have a project in mind?",
-    "ctaText": "Let's talk about transforming your space.",
-    "ctaButton": "Let's talk",
+    "ctaTitle": "We don't just design spaces, we transform the way you inhabit them",
+    "ctaText": "We create projects where design, function and aesthetics come together to give life to spaces that raise your quality of life. Every detail is considered so you enjoy a unique experience, made to your measure.",
+    "ctaButton": "Book a consultation",
     "marquee": "Interior design · Architecture · Custom furniture ·"
   },
   "services": {
     "title": "Services",
-    "subtitle": "We support every stage of the project, from concept to delivery.",
+    "subtitle": "We design, develop and deliver every project end to end, turning an idea into a space made to transform the way it is lived in.",
+    "scope": "Scope of the service",
     "interior": {
       "name": "Interior Design",
-      "desc": "Full interior design for homes and commercial spaces: layout, materials, lighting and styling that reflect your identity.",
-      "points": ["Concept & moodboard", "Photorealistic renders", "Material & furniture selection", "Interior build supervision"]
+      "short": "Residential, commercial and healthcare spaces where architecture, interiors and lighting speak a single language.",
+      "desc": "We design residential, commercial and healthcare spaces where architecture, interior design, architectural joinery and lighting design come together to create functional, timeless environments full of identity.",
+      "points": [
+        "Creative concept and interior design",
+        "Moodboard and conceptual proposal",
+        "Space planning and optimization",
+        "Lighting design",
+        "Bespoke architectural joinery",
+        "Custom furniture design",
+        "Selection of materials, finishes and specifications",
+        "Modelling and photorealistic renders",
+        "Technical drawings for construction",
+        "Support and supervision during construction"
+      ]
     },
     "architecture": {
-      "name": "Architecture",
-      "desc": "Residential and commercial architectural projects, from schematic design to construction supervision, focused on light, context and efficiency.",
-      "points": ["Schematic design", "Technical documentation", "Permit management", "Construction supervision"]
+      "name": "Architectural project development",
+      "short": "Solid projects from conception to launch, bringing together architecture, strategy and communication.",
+      "desc": "We conceive architectural projects that go beyond design. We combine architecture, strategy and communication to develop solid projects from conception to launch. Our process covers architectural design, technical development, licensing and the creation of a visual identity that lets each project be presented and marketed with coherence and value.",
+      "points": [
+        "Conceptualization and architectural design",
+        "Preliminary design and project development",
+        "Technical documentation",
+        "Licensing management and support",
+        "Renders and architectural visualization",
+        "Visual identity for the project",
+        "Brochure and commercial material design"
+      ]
     },
     "furniture": {
-      "name": "Custom Furniture",
-      "desc": "We design and build unique pieces tailored to the millimeter: kitchens, closets, media units and bespoke furniture.",
-      "points": ["Custom design", "Premium woods & finishes", "In-house fabrication", "Professional installation"]
+      "name": "Furniture design and architectural joinery",
+      "short": "Pieces conceived to measure to complement the architecture and interiors of each project.",
+      "desc": "We design furniture born to complement the architecture and interiors of each project. Every piece is conceived to measure, carefully selecting proportions, materials, woods, textiles and finishes to achieve harmonious, functional spaces with a unique identity.",
+      "points": [
+        "Custom furniture design",
+        "Sofas, armchairs and poufs",
+        "Benches and entryway pieces",
+        "Dining, coffee and side tables",
+        "Bookcases, studies and desks",
+        "Furniture for commercial spaces",
+        "Selection of woods, textiles and materials",
+        "Finish and hardware specification",
+        "3D modelling and visualization",
+        "Support throughout manufacturing"
+      ]
     },
-    "processLabel": "How we work",
+    "processLabel": "Our methodology",
     "processTitle": "Our process",
     "process": [
-      { "name": "Listen", "desc": "We learn about your lifestyle, needs and budget in a first meeting." },
-      { "name": "Conceptualize", "desc": "We develop the design concept with plans, palettes and 3D renders." },
-      { "name": "Build", "desc": "We coordinate construction, furniture fabrication and suppliers with constant supervision." },
-      { "name": "Deliver", "desc": "We install, style and hand over your space ready to be lived in." }
+      {
+        "name": "Listen",
+        "desc": "We take in your vision, your needs and the essence of your project."
+      },
+      {
+        "name": "Design",
+        "desc": "We bring architecture, interiors and detail into a single proposal."
+      },
+      {
+        "name": "Build",
+        "desc": "We coordinate every stage to turn the design into reality."
+      },
+      {
+        "name": "Inhabit",
+        "desc": "We hand over a space made to inspire, function and endure."
+      }
     ]
   },
+  "diagnostic": {
+    "title": "Design diagnosis",
+    "subtitle": "Before we design, we listen. Answer the questionnaire that matches your project and we'll arrive at our first meeting already understanding how you live, what you need and where you want to take your space.",
+    "intro": "It takes a few minutes and it's free. With your answers we prepare a proposal tailored to your project.",
+    "start": "Start questionnaire",
+    "soon": "Available very soon",
+    "types": {
+      "residential": {
+        "name": "Residential projects",
+        "desc": "Houses and apartments: renovations, full interior design and custom furniture for the place where your life happens."
+      },
+      "health": {
+        "name": "Clinics and healthcare spaces",
+        "desc": "Practices, medical and aesthetic centers where patient experience and technical regulation weigh as much as design."
+      },
+      "commercial": {
+        "name": "Commercial projects",
+        "desc": "Cafés, shops and offices: spaces that represent your brand and support how the business runs."
+      }
+    }
+  },
   "projects": {
-    "title": "Projects",
+    "title": "Our projects",
     "subtitle": "A selection of spaces we have imagined and built.",
     "all": "All",
     "categories": {
-      "architecture": "Architecture",
-      "interior": "Interiors",
-      "commercial": "Commercial"
+      "health": "Healthcare",
+      "commercial": "Commercial",
+      "architecture": "Integral architecture",
+      "residential": "Residential"
     },
     "view": "View project",
     "detail": {
@@ -134,24 +207,45 @@
     }
   },
   "studio": {
-    "title": "The studio",
+    "title": "Our essence",
     "heroText": "We are an architecture and design studio that believes spaces transform the lives of those who inhabit them.",
-    "philosophyLabel": "Philosophy",
-    "philosophyTitle": "Reimagining the way we live",
-    "philosophyText": "Every project is a chance to rethink how a space is lived in. We design with empathy: we observe routines, light, materials and emotions to create honest, functional and beautiful places that age well.",
-    "values": [
-      { "name": "Purposeful design", "desc": "Nothing is decorative by accident: every decision responds to how you live." },
-      { "name": "Craft & precision", "desc": "From the blueprint to the millimeter of each piece, we care for every detail." },
-      { "name": "Honest materials", "desc": "Natural woods, stones and textures that bring warmth and permanence." },
-      { "name": "Closeness", "desc": "We accompany and communicate every stage; your project is ours too." }
+    "manifestoLabel": "Who we are",
+    "manifesto": [
+      "At Skala Studio we understand that architecture goes far beyond building or designing spaces; it is about transforming the way people live, work and experience their day to day.",
+      "We bring architecture, interior design, architectural joinery, furniture design and lighting into a single process, creating coherent projects in which every detail has a purpose.",
+      "We believe every space matters because it is the stage where life unfolds: where a family gathers around the kitchen, where we find rest at the end of the day, where new ideas are born, where businesses grow and where the dreams of those who trust us come true.",
+      "That is why we listen before we design. We take in your lifestyle, your needs and your aspirations to create spaces that are functional, warm, timeless and deeply personal.",
+      "More than delivering a project, our purpose is to materialize your dreams into places that bring wellbeing, generate value and improve your quality of life, because we believe good design has the power to transform the way we inhabit the world."
     ],
-    "statsProjects": "Projects delivered",
-    "statsYears": "Years of experience",
-    "statsCities": "Cities"
+    "philosophyLabel": "Our vision",
+    "philosophyTitle": "We improve quality of life through spaces designed with purpose",
+    "philosophyText": "At Skala we conceive spaces where architecture, interior design and every detail work in harmony to improve the lives of those who inhabit them.",
+    "values": [
+      {
+        "name": "Design with purpose",
+        "desc": "Nothing is decorative by accident: every decision answers to how you live."
+      },
+      {
+        "name": "Craft and precision",
+        "desc": "From the drawing to the millimetre of the furniture, we look after every detail."
+      },
+      {
+        "name": "Honest materials",
+        "desc": "Woods, stones and natural textures that bring warmth and permanence."
+      },
+      {
+        "name": "Closeness",
+        "desc": "We accompany and communicate at every stage; your project is ours too."
+      }
+    ],
+    "statsDesigned": "Projects designed",
+    "statsBuilt": "Projects built",
+    "statsDevelopments": "Residential developments",
+    "statsYears": "Years of experience"
   },
   "contact": {
     "title": "Let's talk about your project",
-    "subtitle": "Tell us what you imagine and we'll reply within 48 hours.",
+    "subtitle": "Tell us what you have in mind and we'll get back to you within 48 hours.",
     "form": {
       "name": "Name",
       "namePh": "Your name",
@@ -159,25 +253,34 @@
       "emailPh": "you{'@'}email.com",
       "type": "Project type",
       "typePh": "Select an option",
-      "types": ["Interior design", "Architecture", "Custom furniture", "Full project"],
+      "types": [
+        "Architecture",
+        "Interior design",
+        "Architectural joinery",
+        "Renovations",
+        "Furniture design",
+        "Lighting design",
+        "Project management and delivery"
+      ],
       "message": "Message",
       "messagePh": "Tell us about your space, timeline and approximate budget…",
       "submit": "Send message",
       "sending": "Sending…",
-      "success": "Thank you! Your message was sent. We'll be in touch soon.",
+      "successTitle": "The first step is getting to know each other.",
+      "success": "We'll be in touch to arrange a personal meeting, in person or online, where we'll talk about your project, your needs and the best way to make it happen.",
       "required": "This field is required",
       "emailInvalid": "Enter a valid email"
     },
     "infoLabel": "Contact",
     "follow": "Follow us",
     "emailLabel": "Write to us",
-    "visitLabel": "Visit us",
-    "address": "Av. Principal 123, City"
+    "phoneLabel": "Call or message us on WhatsApp"
   },
   "footer": {
-    "tagline": "Reimagining the way we live.",
+    "tagline": "We revolutionize the way we inhabit.",
     "nav": "Navigation",
     "social": "Social",
+    "company": "Skala Studio Arquitectura S.A.S.",
     "rights": "All rights reserved."
   },
   "common": {

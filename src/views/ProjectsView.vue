@@ -9,7 +9,7 @@ const { t } = useI18n()
 const root = ref(null)
 useReveal(root)
 
-const filters = ['all', 'architecture', 'interior', 'commercial']
+const filters = ['all', 'health', 'commercial', 'architecture', 'residential']
 const active = ref('all')
 
 const filtered = computed(() =>

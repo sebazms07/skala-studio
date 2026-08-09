@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variables de entorno (nunca al repo)
+.env
+.env.*
+!.env.example
+
+# Material entregado por el cliente: fichas, PDFs y fotos originales (cientos de MB).
+# Las fotos que usa la web viven optimizadas en src/assets/projects/.
+propuesta/
+
+# Salida del skill graphify (regenerable)
+graphify-out/
+
+# Config local de Claude Code. launch.json sí se versiona: documenta cómo levantar el dev server.
+.claude/*
+!.claude/launch.json

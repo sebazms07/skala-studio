@@ -15,6 +15,11 @@ const routes = [
     name: 'configurator',
     component: () => import('../views/KitchenConfiguratorView.vue'),
   },
+  {
+    path: '/diagnostico',
+    name: 'diagnostic',
+    component: () => import('../views/DiagnosticView.vue'),
+  },
   { path: '/estudio', name: 'studio', component: () => import('../views/StudioView.vue') },
   { path: '/contacto', name: 'contact', component: () => import('../views/ContactView.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -10,8 +10,9 @@ import MarqueeText from '../components/MarqueeText.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import { projects } from '../data/projects'
 import { useReveal } from '../composables/useReveal'
+import introImg from '../assets/projects/amia/09.jpg'
 
-const { t } = useI18n()
+const { t, tm, rt } = useI18n()
 const root = ref(null)
 useReveal(root)
 
@@ -84,18 +85,20 @@ const services = ['interior', 'architecture', 'furniture']
         <div class="intro__text">
           <p class="label" data-reveal>{{ t('home.introLabel') }}</p>
           <h2 class="intro__title" data-reveal="0.05">{{ t('home.introTitle') }}</h2>
-          <p class="intro__body" data-reveal="0.1">{{ t('home.introText') }}</p>
+          <p
+            v-for="(p, i) in tm('home.introText')"
+            :key="i"
+            class="intro__body"
+            :data-reveal="0.1 + i * 0.05"
+          >
+            {{ rt(p) }}
+          </p>
           <RouterLink to="/estudio" class="link-line intro__link" data-reveal="0.15">
             {{ t('home.introLink') }} →
           </RouterLink>
         </div>
         <div class="intro__media img-frame" data-clip>
-          <img
-            src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1400&q=80"
-            :alt="t('home.introTitle')"
-            loading="lazy"
-            data-parallax="8"
-          />
+          <img :src="introImg" :alt="t('home.introTitle')" loading="lazy" data-parallax="8" />
         </div>
       </div>
     </section>
@@ -116,7 +119,7 @@ const services = ['interior', 'architecture', 'furniture']
           >
             <span class="service__num">0{{ i + 1 }}</span>
             <h3 class="service__name">{{ t(`services.${s}.name`) }}</h3>
-            <p class="service__desc">{{ t(`services.${s}.desc`) }}</p>
+            <p class="service__desc">{{ t(`services.${s}.short`) }}</p>
             <span class="link-line service__more">{{ t('nav.services') }} →</span>
           </RouterLink>
         </div>
@@ -130,6 +133,7 @@ const services = ['interior', 'architecture', 'furniture']
           <div>
             <p class="label" data-reveal>{{ t('home.featuredLabel') }}</p>
             <h2 class="section__title" data-reveal="0.05">{{ t('home.featuredTitle') }}</h2>
+            <p class="featured__text" data-reveal="0.08">{{ t('home.featuredText') }}</p>
           </div>
           <RouterLink to="/proyectos" class="link-line" data-reveal="0.1">
             {{ t('home.featuredLink') }} →
@@ -242,6 +246,10 @@ const services = ['interior', 'architecture', 'furniture']
 .intro__body {
   max-width: 46ch;
   color: var(--color-foreground-soft);
+  margin-bottom: var(--space-2);
+}
+
+.intro__body:last-of-type {
   margin-bottom: var(--space-3);
 }
 
@@ -263,6 +271,21 @@ const services = ['interior', 'architecture', 'furniture']
   font-size: var(--text-2xl);
   margin-block: var(--space-2) var(--space-5);
   max-width: 22ch;
+}
+
+/* La enumeración de servicios es más larga que un título normal: necesita más ancho de línea */
+.section--dark .section__title {
+  max-width: 32ch;
+}
+
+/* En destacados el título lleva un texto de apoyo debajo */
+.featured__head .section__title {
+  margin-bottom: var(--space-2);
+}
+
+.featured__text {
+  max-width: 46ch;
+  color: var(--color-foreground-soft);
 }
 
 .services {

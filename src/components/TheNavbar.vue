@@ -14,6 +14,7 @@ const links = [
   { to: '/proyectos', key: 'nav.projects' },
   { to: '/servicios', key: 'nav.services' },
   { to: '/personalizador', key: 'nav.customize' },
+  { to: '/diagnostico', key: 'nav.diagnostic' },
   { to: '/estudio', key: 'nav.studio' },
 ]
 
@@ -208,7 +209,7 @@ onMounted(() => {
 
 .nav__links {
   display: none;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .nav__link {
@@ -284,7 +285,8 @@ onMounted(() => {
   transform: translateY(-4.25px) rotate(-45deg);
 }
 
-@media (min-width: 900px) {
+/* 6 ítems de menú + selector de idioma + CTA no caben antes de ~1120px */
+@media (min-width: 1120px) {
   .nav__links {
     display: flex;
   }
