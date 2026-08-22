@@ -98,7 +98,7 @@ const services = ['interior', 'architecture', 'furniture']
           </RouterLink>
         </div>
         <div class="intro__media img-frame" data-clip>
-          <img :src="introImg" :alt="t('home.introTitle')" loading="lazy" data-parallax="8" />
+          <img :src="introImg" :alt="t('home.introTitle')" loading="lazy" decoding="async" data-parallax="8" />
         </div>
       </div>
     </section>

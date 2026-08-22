@@ -51,8 +51,9 @@ function frame() {
 }
 
 onMounted(() => {
+  const isMobile = window.innerWidth < 768
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduced) return
+  if (isMobile || reduced) return
 
   ctx = canvas.value.getContext('2d')
 

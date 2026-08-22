@@ -87,8 +87,15 @@ function compile(type, src) {
 }
 
 onMounted(() => {
+  const isMobile = window.innerWidth < 768
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  gl = !reduced ? canvas.value.getContext('webgl', { antialias: false }) : null
+  
+  if (isMobile || reduced) {
+    fallback.value = true
+    return
+  }
+  
+  gl = canvas.value.getContext('webgl', { antialias: false })
 
   if (!gl) {
     fallback.value = true

@@ -28,9 +28,11 @@ export function scrollToTop(immediate = true) {
 }
 
 export function stopScroll() {
-  lenis?.stop()
+  if (lenis) lenis.stop()
+  document.documentElement.style.overflow = 'hidden'
 }
 
 export function startScroll() {
-  lenis?.start()
+  if (lenis) lenis.start()
+  document.documentElement.style.overflow = ''
 }
