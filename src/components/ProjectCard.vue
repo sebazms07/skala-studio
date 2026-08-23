@@ -21,10 +21,11 @@ const { t } = useI18n()
     <RouterLink :to="`/proyectos/${project.slug}`" class="card__link">
       <motion.div
         class="img-frame card__img"
+        :style="{ aspectRatio: index % 2 === 1 ? '3/4' : '4/5' }"
         :while-press="{ scale: 0.98 }"
         :transition="{ duration: 0.2 }"
       >
-        <img :src="project.cover" :alt="project.name" loading="lazy" />
+        <img :src="project.cover" :alt="project.name" loading="lazy" data-parallax="5" />
       </motion.div>
       <div class="card__meta">
         <h3 class="card__title">{{ project.name }}</h3>
@@ -42,7 +43,7 @@ const { t } = useI18n()
 }
 
 .card__img {
-  aspect-ratio: 4 / 5;
+  /* aspect-ratio set dynamically inline */
 }
 
 .card__meta {

@@ -6,10 +6,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TheNavbar from './components/TheNavbar.vue'
 import TheFooter from './components/TheFooter.vue'
 import ThePreloader from './components/ThePreloader.vue'
+import CustomCursor from './components/CustomCursor.vue'
 import { initLenis, scrollToTop } from './composables/useLenis'
 
 gsap.registerPlugin(ScrollTrigger)
-
 const router = useRouter()
 const curtain = ref(null)
 const reduced =
@@ -60,6 +60,8 @@ function pageEnter(el, done) {
 </script>
 
 <template>
+  <CustomCursor />
+  <div class="global-grain" aria-hidden="true"></div>
   <ThePreloader />
   <TheNavbar />
   <div ref="curtain" class="page-curtain" aria-hidden="true"></div>
