@@ -20,7 +20,10 @@ onMounted(() => {
   }
 })
 const errors = reactive({ name: '', email: '', message: '' })
-const status = ref('idle') // idle | sending | success
+const status = ref('idle') // idle | sending | success | error
+
+// TODO: Reemplaza este string con tu llave real de Web3Forms (https://web3forms.com)
+const WEB3FORMS_ACCESS_KEY = '622a67b3-aa59-45d1-8ce5-10fe3ce0d63f'
 
 function validate() {
   errors.name = form.name.trim() ? '' : t('contact.form.required')
@@ -32,13 +35,37 @@ function validate() {
   return !errors.name && !errors.email && !errors.message
 }
 
-function submit() {
+async function submit() {
   if (!validate()) return
   status.value = 'sending'
-  /* Sin backend: simulación de envío. Conectar aquí un servicio real (Formspree, API propia…). */
-  setTimeout(() => {
-    status.value = 'success'
-  }, 900)
+  
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        name: form.name,
+        email: form.email,
+        subject: `Nuevo contacto Skala Studio - ${form.type || 'General'}`,
+        message: form.message,
+      })
+    })
+    
+    const result = await response.json()
+    if (result.success) {
+      status.value = 'success'
+    } else {
+      status.value = 'error'
+      console.error('Web3Forms Error:', result)
+    }
+  } catch (err) {
+    status.value = 'error'
+    console.error('Fetch Error:', err)
+  }
 }
 </script>
 
@@ -152,6 +179,10 @@ function submit() {
             >
               {{ status === 'sending' ? t('contact.form.sending') : t('contact.form.submit') }}
             </motion.button>
+            
+            <p v-if="status === 'error'" class="field__error" style="margin-top: 0.5rem">
+              Ocurrió un error. Por favor intenta nuevamente o escríbenos directamente al correo.
+            </p>
           </motion.form>
 
           <motion.div
