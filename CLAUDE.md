@@ -170,11 +170,15 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
     cortada en «la forma». Comprobarlo con un **diff de píxeles** entre la página con `overflow:hidden` y con
     `overflow:visible`; si difieren, algo se está recortando. Medir el vuelo con
     `measureText().actualBoundingBoxLeft` y `.actualBoundingBoxRight`, nunca a ojo ni solo con el descendente.
-  - **`will-change` lo pone y lo quita el script, nunca el CSS.** Con `will-change: transform` fijo en
-    `.st__char`, WebKit promociona cada letra a su propia capa y recorta la capa a la caja del elemento: en
-    Safari se comía los trazos que sobresalen (con EB Garamond, el gancho de la `f`). Chromium incluye ese
-    vuelo en los límites de la capa, así que **esto no se reproduce en Chromium ni lo detecta un diff de
-    píxeles hecho allí**: hay que mirarlo en Safari.
+  - **Las letras nunca tienen capa propia, ni durante la animación.** WebKit recorta la capa de cada letra a
+    su caja y se come los trazos que sobresalen (el remate superior de la `f` de Playfair vuela 0.244 em por
+    la derecha, por encima de la letra siguiente). Dos cosas promocionan a capa y las dos están prohibidas en
+    `.st__char`: `will-change: transform` y el `force3D: 'auto'` por defecto de GSAP, que anima con
+    `translate3d()` y solo vuelve a 2D al acabar. Por eso el tween lleva `force3D: false`. Con cualquiera de
+    las dos, en Safari la `f` se ve recortada **mientras dura el reveal** y se arregla sola al terminar.
+    Chromium incluye ese vuelo en los límites de la capa, así que **esto no se reproduce en Chromium ni lo
+    detecta un diff de píxeles hecho allí**: hay que mirarlo en Safari. Para capturarlo, alargar `duration`
+    a ~10 s y hacer la captura a mitad del movimiento.
   - `padding-block: 0.35em` hace lo mismo con ascendentes y descendentes.
   - `startPercent()` calcula el desplazamiento inicial de cada letra a partir del `line-height` y el padding
     reales de su máscara, en vez de fijarlo. Tiene que dejarla por debajo del borde de la máscara, que está

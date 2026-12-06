@@ -43,20 +43,28 @@ function play(delay) {
   if (!chars || !chars.length) return
   tween?.kill()
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.set(chars, { y: 0, yPercent: 0 })
+    gsap.set(chars, { y: 0, yPercent: 0, force3D: false })
     return
   }
   // Con `each` fijo un titular largo tarda una eternidad (el de /estudio, de 91
   // letras, tardaba 3,5 s). `amount` reparte un total acotado entre las letras:
   // hasta ~32 letras el ritmo es el mismo de siempre, y a partir de ahí se ciñe.
   const amount = Math.min(chars.length * 0.028, 0.9)
+  // Nada de capas propias por letra, ni siquiera mientras se mueven. WebKit
+  // recorta la capa de cada letra a su caja y se come los trazos que
+  // sobresalen: la 'f' itálica de Playfair vuela 0.244em por la derecha, por
+  // encima de la letra siguiente. Dos cosas promocionaban la letra a capa:
+  //  - will-change: transform (primero fijo en CSS, luego solo durante la
+  //    animación, que es por lo que en Safari se veía recortada un instante
+  //    al cargar y se arreglaba al terminar).
+  //  - force3D: 'auto', el valor por defecto de GSAP, que anima con
+  //    translate3d() y solo vuelve a 2D al acabar. Mismo efecto.
+  // Con force3D: false el transform es 2D todo el rato y la letra se pinta en
+  // la capa de la página. Son ~30 letras durante un segundo: el coste de
+  // repintar es despreciable. Chromium incluye el vuelo en la capa, así que
+  // esto solo se ve —y solo se puede comprobar— en Safari.
+  //
   // fromTo: el translateY inicial viene del CSS y GSAP lo leería en px
-  // will-change solo mientras dura el movimiento. Dejarlo puesto en CSS hacía
-  // que WebKit promocionara cada letra a su propia capa y recortara la capa a
-  // la caja del elemento: en Safari se comía el gancho de la 'f' itálica, que
-  // sobresale por la izquierda. Chromium incluye ese vuelo en la capa y por
-  // eso allí no se notaba.
-  gsap.set(chars, { willChange: 'transform' })
   tween = gsap.fromTo(
     chars,
     { yPercent: startPercent(chars[0]), y: 0 },
@@ -66,7 +74,7 @@ function play(delay) {
       ease: 'power4.out',
       stagger: { amount },
       delay,
-      onComplete: () => gsap.set(chars, { willChange: 'auto' }),
+      force3D: false,
     }
   )
 }
