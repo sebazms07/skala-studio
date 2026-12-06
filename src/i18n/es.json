@@ -32,7 +32,10 @@
       "walnut": "Nogal americano"
     },
     "finish": "Acabado",
-    "finishes": { "matte": "Mate", "gloss": "Lacado" },
+    "finishes": {
+      "matte": "Mate",
+      "gloss": "Lacado"
+    },
     "countertop": "Encimera",
     "countertops": {
       "quartzWhite": "Cuarzo blanco lechoso",
@@ -269,7 +272,8 @@
       "successTitle": "El primer paso es conocernos.",
       "success": "Nos comunicaremos contigo para coordinar una reunión personalizada, presencial o virtual, donde hablaremos sobre tu proyecto, tus necesidades y la mejor manera de hacerlo realidad.",
       "required": "Este campo es obligatorio",
-      "emailInvalid": "Ingresa un correo válido"
+      "emailInvalid": "Ingresa un correo válido",
+      "errorGeneric": "Ocurrió un error. Por favor intenta nuevamente o escríbenos directamente al correo."
     },
     "infoLabel": "Contacto",
     "follow": "Síguenos",
@@ -285,5 +289,12 @@
   },
   "common": {
     "loading": "Cargando"
+  },
+  "a11y": {
+    "brandHome": "Skala Studio — Inicio",
+    "mainNav": "Principal",
+    "menu": "Menú",
+    "mobileNav": "Menú móvil",
+    "projectPager": "Proyectos"
   }
 }

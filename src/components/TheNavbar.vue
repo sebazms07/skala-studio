@@ -67,12 +67,12 @@ onMounted(() => {
 <template>
   <header class="nav" :class="{ 'nav--hidden': hidden, 'nav--scrolled': scrolled }">
     <div class="container nav__inner">
-      <RouterLink to="/" class="nav__brand" aria-label="Skala Studio — Inicio">
+      <RouterLink to="/" class="nav__brand" :aria-label="t('a11y.brandHome')">
         <img :src="logo" alt="" class="nav__logo" width="40" height="40" />
         <span class="nav__wordmark">skala studio</span>
       </RouterLink>
 
-      <nav class="nav__links" aria-label="Principal">
+      <nav class="nav__links" :aria-label="t('a11y.mainNav')">
         <RouterLink
           v-for="link in links"
           :key="link.to"
@@ -116,7 +116,7 @@ onMounted(() => {
           class="nav__burger"
           :class="{ 'is-open': menuOpen }"
           :aria-expanded="menuOpen"
-          aria-label="Menú"
+          :aria-label="t('a11y.menu')"
           @click="menuOpen = !menuOpen"
         >
           <span></span><span></span>
@@ -133,7 +133,7 @@ onMounted(() => {
         :exit="{ opacity: 0 }"
         :transition="{ duration: 0.35, ease: 'easeOut' }"
       >
-        <nav class="menu__links" aria-label="Menú móvil">
+        <nav class="menu__links" :aria-label="t('a11y.mobileNav')">
           <motion.div
             v-for="(link, i) in [...links, { to: '/contacto', key: 'nav.contact' }]"
             :key="link.to"
@@ -205,6 +205,7 @@ onMounted(() => {
   font-family: var(--font-display);
   font-size: 1.15rem;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .nav__links {
@@ -216,6 +217,7 @@ onMounted(() => {
   font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .nav__right {
@@ -249,6 +251,7 @@ onMounted(() => {
   display: none;
   min-height: 2.6rem;
   padding-block: 0.6rem;
+  white-space: nowrap;
 }
 
 /* estado actual: estás en /contacto */
@@ -297,6 +300,35 @@ onMounted(() => {
 
   .nav__burger {
     display: none;
+  }
+}
+
+/* A su tamaño normal la fila necesita ~1145px y solo hay 1030px de contenido a 1120px,
+   así que entre 1120 y 1300 se comprime para que quepa en una línea. En español
+   (las etiquetas más largas) el margen es de ~27px: si se añade un ítem al menú o se
+   alarga una etiqueta, hay que volver a medir. */
+@media (min-width: 1120px) and (max-width: 1299px) {
+  .nav__inner {
+    gap: 1rem;
+    padding-inline: 2rem;
+  }
+
+  .nav__links {
+    gap: 0.625rem;
+  }
+
+  .nav__right {
+    gap: 0.875rem;
+  }
+
+  .nav__link {
+    font-size: 0.8125rem;
+  }
+
+  .nav__cta {
+    padding-inline: 1.35rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
   }
 }
 

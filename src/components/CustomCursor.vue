@@ -59,7 +59,7 @@ onBeforeUnmount(() => {
   height: 14px;
   margin: -7px 0 0 -7px;
   border-radius: 50%;
-  background-color: var(--color-on-primary);
+  background-color: var(--color-surface);
   pointer-events: none;
   z-index: 9999;
   transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;

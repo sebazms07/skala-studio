@@ -354,13 +354,18 @@ const layoutIcons = {
 }
 
 input[type='range'] {
-  flex: 1;
   width: 100%;
   height: 2.75rem;
   appearance: none;
   -webkit-appearance: none;
   background: transparent;
   cursor: pointer;
+}
+
+/* Solo en .slider__row (flex en fila) debe crecer; como hijo directo de .slider
+   (flex en columna) un flex:1 colapsaria su altura a la del track. */
+.slider__row input[type='range'] {
+  flex: 1;
 }
 
 input[type='range']::-webkit-slider-runnable-track {

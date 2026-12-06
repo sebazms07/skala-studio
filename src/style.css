@@ -6,12 +6,12 @@
   /* Color */
   --color-primary: #a89272;
   --color-primary-dark: #8a7458;
-  --color-on-primary: #ffffff;
+  --color-on-primary: #1c1a17;
   --color-background: #faf5f2;
   --color-surface: #ffffff;
   --color-foreground: #1c1a17;
   --color-foreground-soft: #5c554d;
-  --color-accent: #9a6b2f;
+  --color-accent: #8c6029;
   --color-muted: #f1eae3;
   --color-border: #e5ded5;
   --color-dark: #1c1a17;
@@ -206,7 +206,8 @@ h4 {
 }
 
 .btn--primary:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .btn--outline {

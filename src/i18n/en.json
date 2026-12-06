@@ -32,7 +32,10 @@
       "walnut": "American walnut"
     },
     "finish": "Finish",
-    "finishes": { "matte": "Matte", "gloss": "Gloss" },
+    "finishes": {
+      "matte": "Matte",
+      "gloss": "Gloss"
+    },
     "countertop": "Countertop",
     "countertops": {
       "quartzWhite": "Milk white quartz",
@@ -269,7 +272,8 @@
       "successTitle": "The first step is getting to know each other.",
       "success": "We'll be in touch to arrange a personal meeting, in person or online, where we'll talk about your project, your needs and the best way to make it happen.",
       "required": "This field is required",
-      "emailInvalid": "Enter a valid email"
+      "emailInvalid": "Enter a valid email",
+      "errorGeneric": "Something went wrong. Please try again or email us directly."
     },
     "infoLabel": "Contact",
     "follow": "Follow us",
@@ -285,5 +289,12 @@
   },
   "common": {
     "loading": "Loading"
+  },
+  "a11y": {
+    "brandHome": "Skala Studio — Home",
+    "mainNav": "Main",
+    "menu": "Menu",
+    "mobileNav": "Mobile menu",
+    "projectPager": "Projects"
   }
 }

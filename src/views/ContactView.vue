@@ -181,7 +181,7 @@ async function submit() {
             </motion.button>
             
             <p v-if="status === 'error'" class="field__error" style="margin-top: 0.5rem">
-              Ocurrió un error. Por favor intenta nuevamente o escríbenos directamente al correo.
+              {{ t('contact.form.errorGeneric') }}
             </p>
           </motion.form>
 

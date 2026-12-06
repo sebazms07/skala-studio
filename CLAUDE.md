@@ -169,8 +169,11 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
 - **Proyectos sin publicar:** `data/projects.js` incluye fichas con `published: false` (Serenus, Dra. Daniela
   Acosta, Foret) — tienen texto pero el cliente aún no envió fotos. `projects` exporta solo los publicados;
   `allProjects` los incluye a todos.
-- **Barra de navegación:** con 6 ítems + selector de idioma + CTA, el menú horizontal solo cabe desde
-  **1120 px** (antes 900). Si se agrega otro ítem, revisar ese breakpoint en `TheNavbar.vue`.
+- **Barra de navegación:** con 6 ítems + selector de idioma + CTA, el menú horizontal aparece desde
+  **1120 px** (antes 900), pero a su tamaño normal la fila necesita ~1145 px y ahí solo hay 1030 px de
+  contenido. Por eso hay una segunda media query `1120–1299 px` en `TheNavbar.vue` que comprime gaps,
+  `font-size` del link y padding del CTA; con ella el margen en **español** (etiquetas más largas) es de
+  solo **~27 px**. Si se agrega otro ítem o se alarga una etiqueta, hay que volver a medir esa banda.
 - **Índice de tipos en Contacto:** el configurador prellena `contact.form.types[4]` ("Diseño de mobiliario").
   Si se reordena esa lista en los JSON, actualizar el índice en `ContactView.vue`.
 

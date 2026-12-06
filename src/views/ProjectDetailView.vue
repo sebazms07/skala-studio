@@ -82,7 +82,7 @@ if (!getProject(props.slug)) {
       </div>
     </div>
 
-    <nav class="container pager" aria-label="Proyectos">
+    <nav class="container pager" :aria-label="t('a11y.projectPager')">
       <RouterLink
         v-if="adjacent.prev"
         :to="`/proyectos/${adjacent.prev.slug}`"
