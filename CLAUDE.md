@@ -161,9 +161,15 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
 
 - **vue-i18n y `@`:** un `@` literal en un mensaje se interpreta como sintaxis de enlace y lanza
   "Invalid linked format". Escaparlo como `{'@'}` (ej. placeholders de email en `contact.form.emailPh`).
-- **SplitText / máscara:** el reveal usa una máscara `overflow:hidden` **por palabra** (no por letra)
-  con `padding-block: 0.35em; margin-block: -0.35em`, para no recortar ascendentes/descendentes de la itálica de
-  Playfair. No reducir ese padding. Tres cosas van atadas entre sí:
+- **SplitText / máscara:** el reveal usa una máscara `overflow:hidden` **por palabra** (no por letra), con
+  relleno en los cuatro lados y margen negativo que lo compensa. No reducir ese relleno. Cuatro cosas atadas:
+  - `padding-inline: 0.3em` es lo que impide que se recorte **la cola de la `f` itálica**, que barre hacia la
+    izquierda y se sale del ancho de su palabra (en EB Garamond, 0.196em). Sin él, el `overflow` la segaba en
+    seco y parecía que la `f` estuviera cortada. El bug llevaba ahí desde el principio y no se notaba porque la
+    `f` de Playfair Display Italic casi no se sale (−0.028em). Se comprueba con un diff de píxeles entre la
+    página con `overflow:hidden` y con `overflow:visible`; si difieren, algo se está recortando. Medir el vuelo
+    con `measureText().actualBoundingBoxLeft`, nunca a ojo ni solo con el descendente.
+  - `padding-block: 0.35em` hace lo mismo con ascendentes y descendentes.
   - `startPercent()` calcula el desplazamiento inicial de cada letra a partir del `line-height` y el padding
     reales de su máscara, en vez de fijarlo. Tiene que dejarla por debajo del borde de la máscara, que está
     0.35em **más abajo** que la línea de texto. Con el 112% fijo de antes la tinta de los ascendentes asomaba

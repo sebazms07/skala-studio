@@ -90,8 +90,15 @@ onUnmounted(() => tween?.kill())
 
 <style scoped>
 /* Una sola máscara por palabra (no por letra): overflow:hidden con relleno
-   vertical generoso para no recortar ascendentes/descendentes de itálicas,
-   compensado con margen negativo para no alterar el line-height del layout. */
+   generoso para no recortar los trazos que se salen de la caja de la palabra,
+   compensado con margen negativo para no alterar ni el line-height ni la
+   posición del texto (el padding mete el contenido justo lo que el margen
+   saca la caja).
+   - Vertical: ascendentes y descendentes de las itálicas.
+   - Horizontal: la cola de la 'f' itálica barre hacia la izquierda y se sale
+     del ancho de la palabra. En EB Garamond sobresale 0.196em, y sin este
+     relleno el overflow la segaba en seco: era el corte que se veía en «la
+     forma». Medido con measureText().actualBoundingBoxLeft. */
 .st__word {
   display: inline-block;
   overflow: hidden;
@@ -99,6 +106,8 @@ onUnmounted(() => tween?.kill())
   white-space: nowrap;
   padding-block: 0.35em;
   margin-block: -0.35em;
+  padding-inline: 0.3em;
+  margin-inline: -0.3em;
 }
 
 .st__char {
