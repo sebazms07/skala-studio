@@ -52,10 +52,23 @@ function play(delay) {
   // hasta ~32 letras el ritmo es el mismo de siempre, y a partir de ahí se ciñe.
   const amount = Math.min(chars.length * 0.028, 0.9)
   // fromTo: el translateY inicial viene del CSS y GSAP lo leería en px
+  // will-change solo mientras dura el movimiento. Dejarlo puesto en CSS hacía
+  // que WebKit promocionara cada letra a su propia capa y recortara la capa a
+  // la caja del elemento: en Safari se comía el gancho de la 'f' itálica, que
+  // sobresale por la izquierda. Chromium incluye ese vuelo en la capa y por
+  // eso allí no se notaba.
+  gsap.set(chars, { willChange: 'transform' })
   tween = gsap.fromTo(
     chars,
     { yPercent: startPercent(chars[0]), y: 0 },
-    { yPercent: 0, duration: 1, ease: 'power4.out', stagger: { amount }, delay }
+    {
+      yPercent: 0,
+      duration: 1,
+      ease: 'power4.out',
+      stagger: { amount },
+      delay,
+      onComplete: () => gsap.set(chars, { willChange: 'auto' }),
+    }
   )
 }
 
@@ -116,7 +129,8 @@ onUnmounted(() => tween?.kill())
      startPercent(). Holgado a propósito: solo debe quedar por debajo de la
      máscara, y de aquí nunca se sube. */
   transform: translateY(165%);
-  will-change: transform;
+  /* Sin will-change aquí: lo pone y lo quita el script, porque dejarlo fijo
+     recorta los trazos que sobresalen de la caja en WebKit. */
 }
 
 @media (prefers-reduced-motion: reduce) {
