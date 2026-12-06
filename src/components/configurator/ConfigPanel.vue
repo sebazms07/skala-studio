@@ -41,7 +41,7 @@ const layoutIcons = {
   <div class="panel">
     <!-- Distribución -->
     <section class="panel__section">
-      <h3 class="label panel__label">{{ t('configurator.layout') }}</h3>
+      <h2 class="label panel__label">{{ t('configurator.layout') }}</h2>
       <div class="seg" role="radiogroup" :aria-label="t('configurator.layout')">
         <motion.button
           v-for="id in layouts"
@@ -64,7 +64,7 @@ const layoutIcons = {
 
     <!-- Gabinetes -->
     <section class="panel__section">
-      <h3 class="label panel__label">{{ t('configurator.cabinets') }}</h3>
+      <h2 class="label panel__label">{{ t('configurator.cabinets') }}</h2>
       <div class="swatches" role="radiogroup" :aria-label="t('configurator.cabinets')">
         <motion.button
           v-for="c in cabinetColors"
@@ -99,7 +99,7 @@ const layoutIcons = {
 
     <!-- Encimera -->
     <section class="panel__section">
-      <h3 class="label panel__label">{{ t('configurator.countertop') }}</h3>
+      <h2 class="label panel__label">{{ t('configurator.countertop') }}</h2>
       <div class="thumbs" role="radiogroup" :aria-label="t('configurator.countertop')">
         <motion.button
           v-for="id in countertops"
@@ -120,7 +120,7 @@ const layoutIcons = {
 
     <!-- Piso -->
     <section class="panel__section">
-      <h3 class="label panel__label">{{ t('configurator.floor') }}</h3>
+      <h2 class="label panel__label">{{ t('configurator.floor') }}</h2>
       <div class="thumbs" role="radiogroup" :aria-label="t('configurator.floor')">
         <motion.button
           v-for="id in floors"
@@ -141,7 +141,7 @@ const layoutIcons = {
 
     <!-- Iluminación -->
     <section class="panel__section">
-      <h3 class="label panel__label">{{ t('configurator.lighting') }}</h3>
+      <h2 class="label panel__label">{{ t('configurator.lighting') }}</h2>
 
       <div class="slider">
         <label for="cfg-temp">{{ t('configurator.temperature') }}</label>

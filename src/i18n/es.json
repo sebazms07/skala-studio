@@ -296,5 +296,35 @@
     "menu": "Menú",
     "mobileNav": "Menú móvil",
     "projectPager": "Proyectos"
+  },
+  "seo": {
+    "home": {
+      "title": "Skala Studio — Arquitectura, diseño interior y mobiliario a medida",
+      "description": "Estudio de arquitectura, interiorismo y carpintería a medida. Integramos diseño, mobiliario e iluminación en un solo proceso para revolucionar la forma de habitar."
+    },
+    "projects": {
+      "title": "Proyectos — Skala Studio",
+      "description": "Cafés, consultorios, viviendas y espacios comerciales donde la arquitectura, el interiorismo y el mobiliario a medida se diseñan juntos."
+    },
+    "services": {
+      "title": "Servicios — Skala Studio",
+      "description": "Diseño interior, arquitectura, carpintería arquitectónica, diseño de mobiliario e iluminación, renders y dirección de obra."
+    },
+    "configurator": {
+      "title": "Diseña tu cocina en 3D — Skala Studio",
+      "description": "Explora distribuciones, materiales, encimeras, pisos e iluminación en tiempo real, y pide la cotización de la cocina que imaginas."
+    },
+    "diagnostic": {
+      "title": "Diagnóstico de diseño — Skala Studio",
+      "description": "Un cuestionario corto y sin costo: con tus respuestas preparamos una propuesta de acompañamiento a la medida de tu proyecto."
+    },
+    "studio": {
+      "title": "Nuestra esencia — Skala Studio",
+      "description": "Quiénes somos y cómo trabajamos: arquitectura, interiorismo y mobiliario pensados como un solo proceso, con cada detalle con un propósito."
+    },
+    "contact": {
+      "title": "Contacto — Skala Studio",
+      "description": "Cuéntanos sobre tu espacio, tus tiempos y tu presupuesto. Agenda una asesoría con Skala Studio."
+    }
   }
 }

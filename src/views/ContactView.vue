@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, nextTick, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { motion, AnimatePresence } from 'motion-v'
@@ -35,8 +35,19 @@ function validate() {
   return !errors.name && !errors.email && !errors.message
 }
 
+async function focusPrimerError() {
+  await nextTick()
+  const id = ['name', 'email', 'message'].find((k) => errors[k])
+  if (id) document.getElementById(`c-${id}`)?.focus()
+}
+
 async function submit() {
-  if (!validate()) return
+  if (!validate()) {
+    // Sin esto el envío fallido no daba ninguna señal a quien navega con
+    // teclado o lector de pantalla: el foco se quedaba en el botón.
+    focusPrimerError()
+    return
+  }
   status.value = 'sending'
   
   try {
@@ -128,9 +139,12 @@ async function submit() {
                 autocomplete="name"
                 :placeholder="t('contact.form.namePh')"
                 :aria-invalid="!!errors.name"
+                :aria-describedby="errors.name ? 'c-name-error' : undefined"
                 @blur="form.name && (errors.name = '')"
               />
-              <p v-if="errors.name" class="field__error" role="alert">{{ errors.name }}</p>
+              <p v-if="errors.name" :id="'c-name-error'" class="field__error" role="alert">
+                {{ errors.name }}
+              </p>
             </div>
 
             <div class="field" data-reveal="0.25">
@@ -143,8 +157,11 @@ async function submit() {
                 autocomplete="email"
                 :placeholder="t('contact.form.emailPh')"
                 :aria-invalid="!!errors.email"
+                :aria-describedby="errors.email ? 'c-email-error' : undefined"
               />
-              <p v-if="errors.email" class="field__error" role="alert">{{ errors.email }}</p>
+              <p v-if="errors.email" :id="'c-email-error'" class="field__error" role="alert">
+                {{ errors.email }}
+              </p>
             </div>
 
             <div class="field" data-reveal="0.3">
@@ -166,8 +183,11 @@ async function submit() {
                 rows="5"
                 :placeholder="t('contact.form.messagePh')"
                 :aria-invalid="!!errors.message"
+                :aria-describedby="errors.message ? 'c-message-error' : undefined"
               ></textarea>
-              <p v-if="errors.message" class="field__error" role="alert">{{ errors.message }}</p>
+              <p v-if="errors.message" :id="'c-message-error'" class="field__error" role="alert">
+                {{ errors.message }}
+              </p>
             </div>
 
             <motion.button
@@ -248,6 +268,17 @@ async function submit() {
 .info__big {
   font-family: var(--font-display);
   font-size: var(--text-xl);
+}
+
+/* Objetivo táctil de ~44px. El relleno extra se compensa en ::after para que
+   el subrayado animado siga pegado al texto. */
+.info a.link-line {
+  padding-block: 0.6rem;
+  padding-bottom: calc(0.6rem + 2px);
+}
+
+.info a.link-line::after {
+  bottom: 0.6rem;
 }
 
 .form {

@@ -5,6 +5,9 @@ import { useI18n } from 'vue-i18n'
 defineProps({
   project: { type: Object, required: true },
   index: { type: Number, default: 0 },
+  // En Home las tarjetas cuelgan de un h2, así que h3; en /proyectos cuelgan
+  // del h1 de la página y deben ser h2 para no saltarse un nivel.
+  headingTag: { type: String, default: 'h3' },
 })
 
 const { t } = useI18n()
@@ -28,7 +31,7 @@ const { t } = useI18n()
         <img :src="project.cover" :alt="project.name" loading="lazy" data-parallax="5" />
       </motion.div>
       <div class="card__meta">
-        <h3 class="card__title">{{ project.name }}</h3>
+        <component :is="headingTag" class="card__title">{{ project.name }}</component>
         <span class="card__cat">
           {{ t(`projects.categories.${project.category}`) }} · {{ project.year }}
         </span>

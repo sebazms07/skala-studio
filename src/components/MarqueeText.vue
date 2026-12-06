@@ -30,7 +30,7 @@ defineProps({
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   font-style: italic;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 @keyframes marquee-scroll {

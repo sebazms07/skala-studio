@@ -1,10 +1,11 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import SplitText from '../components/SplitText.vue'
 import { getProject, getAdjacent } from '../data/projects'
 import { useReveal } from '../composables/useReveal'
+import { setSeo } from '../composables/useSeo'
 
 const props = defineProps({ slug: { type: String, required: true } })
 
@@ -19,6 +20,15 @@ const adjacent = computed(() => getAdjacent(props.slug))
 const subtitle = computed(() => {
   const s = project.value?.subtitle
   return s ? s[locale.value] || s.es : ''
+})
+
+/* Cada ficha necesita su propio título; applySeo() no tiene clave para esta ruta. */
+watchEffect(() => {
+  if (!project.value) return
+  setSeo({
+    title: `${project.value.name} — Skala Studio`,
+    description: subtitle.value || `${project.value.name}, proyecto de Skala Studio.`,
+  })
 })
 
 /* Las fichas del cliente vienen en varios párrafos separados por línea en blanco */

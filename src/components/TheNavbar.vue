@@ -1,9 +1,10 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { motion, AnimatePresence } from 'motion-v'
 import { stopScroll, startScroll } from '../composables/useLenis'
+import { applySeo } from '../composables/useSeo'
 import logo from '../assets/logo.png'
 
 const { t, locale } = useI18n()
@@ -38,11 +39,50 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 /* Mobile menu */
 const menuOpen = ref(false)
+const burgerEl = ref(null)
 
-watch(menuOpen, (open) => {
-  if (open) stopScroll()
-  else startScroll()
+/**
+ * Lo que se puede tabular mientras el menú está abierto: el botón X (que vive
+ * fuera del panel, por eso el diálogo no lleva aria-modal) y todo lo de dentro.
+ */
+function focusables() {
+  const panel = document.getElementById('menu-movil')
+  return [burgerEl.value, ...(panel ? panel.querySelectorAll('a, button') : [])].filter(Boolean)
+}
+
+watch(menuOpen, async (open) => {
+  if (open) {
+    stopScroll()
+    // El menú tapa la página entera: el foco tiene que entrar en él, si no
+    // quien navega con teclado sigue tabulando por detrás del overlay.
+    await nextTick()
+    focusables()[1]?.focus()
+  } else {
+    startScroll()
+    burgerEl.value?.focus()
+  }
 })
+
+function onKeydown(e) {
+  if (!menuOpen.value) return
+  if (e.key === 'Escape') {
+    menuOpen.value = false
+    return
+  }
+  if (e.key !== 'Tab') return
+  // Sin esto el tabulador se escapa a la página de debajo, que está tapada.
+  const items = focusables()
+  if (!items.length) return
+  const i = items.indexOf(document.activeElement)
+  const next = e.shiftKey ? i - 1 : i + 1
+  if (next < 0 || next >= items.length || i === -1) {
+    e.preventDefault()
+    items[e.shiftKey ? items.length - 1 : 0].focus()
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 watch(
   () => route.fullPath,
@@ -56,6 +96,8 @@ function setLocale(code) {
   locale.value = code
   localStorage.setItem('skala-locale', code)
   document.documentElement.lang = code
+  // El <title> y la descripción se quedarían en el idioma anterior.
+  applySeo(route)
 }
 
 onMounted(() => {
@@ -113,9 +155,11 @@ onMounted(() => {
         </RouterLink>
 
         <button
+          ref="burgerEl"
           class="nav__burger"
           :class="{ 'is-open': menuOpen }"
           :aria-expanded="menuOpen"
+          aria-controls="menu-movil"
           :aria-label="t('a11y.menu')"
           @click="menuOpen = !menuOpen"
         >
@@ -127,6 +171,10 @@ onMounted(() => {
     <AnimatePresence>
       <motion.div
         v-if="menuOpen"
+        id="menu-movil"
+        ref="menuEl"
+        role="dialog"
+        :aria-label="t('a11y.mobileNav')"
         class="menu"
         :initial="{ opacity: 0 }"
         :animate="{ opacity: 1 }"

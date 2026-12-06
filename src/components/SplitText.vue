@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import gsap from 'gsap'
 
 const props = defineProps({
@@ -9,27 +9,60 @@ const props = defineProps({
 })
 
 const root = ref(null)
+let tween = null
 
-onMounted(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const chars = root.value.querySelectorAll('.st__char')
-  if (reduced) {
+/**
+ * Desplazamiento inicial de cada letra, en % de su propia altura.
+ *
+ * Tiene que dejarla por debajo del borde inferior de la máscara, que no
+ * coincide con la línea de texto: .st__word añade 0.35em de relleno abajo para
+ * no recortar descendentes. Con el 112% de antes la letra arrancaba a 1.37em y
+ * el borde estaba a 1.57em, así que asomaban 0.2em de los trazos y se veía una
+ * barra oscura bajo el titular durante todo el delay. 135% la esconde entera.
+ * Si se cambia el padding de .st__word o el line-height, hay que recalcularlo.
+ */
+const START = 135
+
+/**
+ * Anima las letras desde fuera de la máscara hasta su sitio.
+ * Hay que re-ejecutarlo cada vez que cambia `text` (p. ej. al cambiar de
+ * idioma): Vue reutiliza los <span> que ya existían —que conservan el
+ * transform que les dejó GSAP— pero crea los sobrantes con el
+ * translateY(112%) del CSS, y sin esto se quedarían escondidos para siempre.
+ */
+function play(delay) {
+  const chars = root.value?.querySelectorAll('.st__char')
+  if (!chars || !chars.length) return
+  tween?.kill()
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     gsap.set(chars, { y: 0, yPercent: 0 })
     return
   }
-  // fromTo: el translateY(112%) inicial viene del CSS y GSAP lo leería en px
-  gsap.fromTo(
+  // Con `each` fijo un titular largo tarda una eternidad (el de /estudio, de 91
+  // letras, tardaba 3,5 s). `amount` reparte un total acotado entre las letras:
+  // hasta ~32 letras el ritmo es el mismo de siempre, y a partir de ahí se ciñe.
+  const amount = Math.min(chars.length * 0.028, 0.9)
+  // fromTo: el translateY(START) inicial viene del CSS y GSAP lo leería en px
+  tween = gsap.fromTo(
     chars,
-    { yPercent: 112, y: 0 },
-    {
-      yPercent: 0,
-      duration: 1,
-      ease: 'power4.out',
-      stagger: 0.028,
-      delay: props.delay,
-    }
+    { yPercent: START, y: 0 },
+    { yPercent: 0, duration: 1, ease: 'power4.out', stagger: { amount }, delay }
   )
-})
+}
+
+onMounted(() => play(props.delay))
+
+// Al cambiar el idioma no repetimos la coreografía escalonada de la carga:
+// el titular ya está en pantalla, así que entra sin espera.
+watch(
+  () => props.text,
+  async () => {
+    await nextTick()
+    play(0)
+  }
+)
+
+onUnmounted(() => tween?.kill())
 </script>
 
 <template>
@@ -61,7 +94,8 @@ onMounted(() => {
 
 .st__char {
   display: inline-block;
-  transform: translateY(112%);
+  /* Debe coincidir con START en el script. */
+  transform: translateY(135%);
   will-change: transform;
 }
 

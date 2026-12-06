@@ -156,9 +156,17 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
 
 - **vue-i18n y `@`:** un `@` literal en un mensaje se interpreta como sintaxis de enlace y lanza
   "Invalid linked format". Escaparlo como `{'@'}` (ej. placeholders de email en `contact.form.emailPh`).
-- **SplitText / recorte de tipografía:** el reveal usa una máscara `overflow:hidden` **por palabra** (no por letra)
+- **SplitText / máscara:** el reveal usa una máscara `overflow:hidden` **por palabra** (no por letra)
   con `padding-block: 0.35em; margin-block: -0.35em`, para no recortar ascendentes/descendentes de la itálica de
-  Playfair (la "f" de "la forma"). No reducir ese padding. Anima con `gsap.fromTo(chars, {yPercent:112}, ...)`.
+  Playfair. No reducir ese padding. Tres cosas van atadas entre sí:
+  - `START = 135` (y el `translateY(135%)` del CSS, que debe coincidir) es el desplazamiento inicial de cada letra.
+    Tiene que dejarla por debajo del borde de la máscara, que está 0.35em **más abajo** que la línea de texto. Con el
+    112% anterior la tinta de los ascendentes asomaba 2.2px en los títulos de página (`line-height: 1.1`) y se veía
+    una barra oscura bajo el titular durante todo el `delay`. Si se toca el padding o el `line-height`, recalcular.
+  - El `watch(() => props.text)` re-lanza la animación al cambiar de idioma. Sin él, Vue reutilizaba los `<span>`
+    que ya existían pero creaba los sobrantes con el transform del CSS: en el home se quedaban 14 de 30 letras
+    escondidas para siempre al pasar a inglés.
+  - El stagger usa `{ amount }` acotado a 0.9s, no un `each` fijo: el titular de `/estudio` (91 letras) tardaba 3.5s.
 - **Three.js:** `PCFSoftShadowMap` está deprecado → usar `PCFShadowMap`. Disponer SIEMPRE geometrías, materiales y
   texturas en teardown (ya implementado en `dispose()`), y `gsap.killTweensOf` de la cámara.
 - **FOV móvil:** en portrait el FOV horizontal se estrecha; `useKitchenScene` sube el FOV vertical a 58 cuando `w/h < 0.9`.

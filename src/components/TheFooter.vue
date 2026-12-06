@@ -27,7 +27,7 @@ const links = [
 
         <div class="footer__cols">
           <div>
-            <h3 class="footer__heading">{{ t('footer.nav') }}</h3>
+            <h2 class="footer__heading">{{ t('footer.nav') }}</h2>
             <ul>
               <li v-for="link in links" :key="link.to">
                 <RouterLink :to="link.to" class="link-line">{{ t(link.key) }}</RouterLink>
@@ -35,7 +35,7 @@ const links = [
             </ul>
           </div>
           <div>
-            <h3 class="footer__heading">{{ t('footer.social') }}</h3>
+            <h2 class="footer__heading">{{ t('footer.social') }}</h2>
             <ul>
               <li>
                 <a
@@ -106,8 +106,20 @@ const links = [
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  /* El relleno de cada enlace ya separa los ítems; con gap además quedaban
+     objetivos táctiles de 24px pegados entre sí. */
+  gap: 0;
   font-size: var(--text-sm);
+}
+
+/* Objetivo táctil de ~44px sin desplazar el subrayado animado. */
+.footer li .link-line {
+  padding-block: 0.65rem;
+  padding-bottom: calc(0.65rem + 2px);
+}
+
+.footer li .link-line::after {
+  bottom: 0.65rem;
 }
 
 .footer__wordmark {

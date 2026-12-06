@@ -296,5 +296,35 @@
     "menu": "Menu",
     "mobileNav": "Mobile menu",
     "projectPager": "Projects"
+  },
+  "seo": {
+    "home": {
+      "title": "Skala Studio — Architecture, interior design and bespoke furniture",
+      "description": "An architecture, interior design and bespoke joinery studio. We bring design, furniture and lighting together in one process to revolutionize the way we inhabit."
+    },
+    "projects": {
+      "title": "Projects — Skala Studio",
+      "description": "Cafés, clinics, homes and commercial spaces where architecture, interior design and bespoke furniture are designed together."
+    },
+    "services": {
+      "title": "Services — Skala Studio",
+      "description": "Interior design, architecture, architectural joinery, furniture and lighting design, photorealistic renders and site supervision."
+    },
+    "configurator": {
+      "title": "Design your kitchen in 3D — Skala Studio",
+      "description": "Explore layouts, materials, countertops, floors and lighting in real time, then request a quote for the kitchen you imagine."
+    },
+    "diagnostic": {
+      "title": "Design diagnosis — Skala Studio",
+      "description": "A short, free questionnaire: from your answers we put together a support proposal tailored to your project."
+    },
+    "studio": {
+      "title": "Our essence — Skala Studio",
+      "description": "Who we are and how we work: architecture, interior design and furniture as a single process, where every detail has a purpose."
+    },
+    "contact": {
+      "title": "Contact — Skala Studio",
+      "description": "Tell us about your space, your timeline and your budget. Book a consultation with Skala Studio."
+    }
   }
 }

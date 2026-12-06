@@ -199,6 +199,34 @@ const services = ['interior', 'architecture', 'furniture']
   display: block;
 }
 
+/* Móvil en horizontal: con 100dvh de alto y el titular a tamaño completo no
+   cabía nada más que el titular y los CTA quedaban bajo el borde inferior. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero {
+    min-height: auto;
+    padding-block: 5rem 1.5rem;
+  }
+
+  /* El padding del hero ya deja hueco para la navbar; si no, se suma dos veces. */
+  .hero__content {
+    padding-top: 0;
+  }
+
+  .hero__kicker {
+    margin-bottom: var(--space-1);
+  }
+
+  .hero__title {
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.5rem);
+  }
+
+  .hero__subtitle {
+    margin-top: var(--space-1);
+    max-width: 44rem;
+    font-size: var(--text-xs);
+  }
+}
+
 .hero__line--italic {
   font-style: italic;
   color: var(--color-primary-dark);

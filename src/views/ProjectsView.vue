@@ -48,6 +48,7 @@ function filterLabel(f) {
           :key="p.slug"
           :project="p"
           :index="i"
+          heading-tag="h2"
           :class="{ 'grid__offset': i % 2 === 1 }"
         />
       </div>
