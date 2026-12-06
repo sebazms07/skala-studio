@@ -15,13 +15,22 @@ let tween = null
  * Desplazamiento inicial de cada letra, en % de su propia altura.
  *
  * Tiene que dejarla por debajo del borde inferior de la máscara, que no
- * coincide con la línea de texto: .st__word añade 0.35em de relleno abajo para
- * no recortar descendentes. Con el 112% de antes la letra arrancaba a 1.37em y
- * el borde estaba a 1.57em, así que asomaban 0.2em de los trazos y se veía una
- * barra oscura bajo el titular durante todo el delay. 135% la esconde entera.
- * Si se cambia el padding de .st__word o el line-height, hay que recalcularlo.
+ * coincide con la línea de texto: .st__word añade relleno abajo para no
+ * recortar descendentes. Si se queda corto asoman los trazos y aparece una
+ * barra oscura bajo el titular durante todo el delay.
+ *
+ * Se calcula en vez de fijarse porque depende del interlineado de cada sitio
+ * donde se use (el titular del hero y el de página no lo tienen igual, y la
+ * línea en cursiva lo lleva aún más apretado para compensar el cuerpo mayor
+ * de EB Garamond). El 8% extra cubre los ascendentes, cuya tinta rebasa la
+ * caja de la letra por arriba.
  */
-const START = 135
+function startPercent(char) {
+  const cs = getComputedStyle(char)
+  const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2
+  const pad = parseFloat(getComputedStyle(char.parentElement).paddingBottom) || 0
+  return ((lh + pad) / lh) * 100 + 8
+}
 
 /**
  * Anima las letras desde fuera de la máscara hasta su sitio.
@@ -42,10 +51,10 @@ function play(delay) {
   // letras, tardaba 3,5 s). `amount` reparte un total acotado entre las letras:
   // hasta ~32 letras el ritmo es el mismo de siempre, y a partir de ahí se ciñe.
   const amount = Math.min(chars.length * 0.028, 0.9)
-  // fromTo: el translateY(START) inicial viene del CSS y GSAP lo leería en px
+  // fromTo: el translateY inicial viene del CSS y GSAP lo leería en px
   tween = gsap.fromTo(
     chars,
-    { yPercent: START, y: 0 },
+    { yPercent: startPercent(chars[0]), y: 0 },
     { yPercent: 0, duration: 1, ease: 'power4.out', stagger: { amount }, delay }
   )
 }
@@ -94,8 +103,10 @@ onUnmounted(() => tween?.kill())
 
 .st__char {
   display: inline-block;
-  /* Debe coincidir con START en el script. */
-  transform: translateY(135%);
+  /* Estado previo a que arranque GSAP, que recalcula el valor exacto con
+     startPercent(). Holgado a propósito: solo debe quedar por debajo de la
+     máscara, y de aquí nunca se sube. */
+  transform: translateY(165%);
   will-change: transform;
 }
 

@@ -27,8 +27,8 @@ defineProps({
 }
 
 .marquee__item {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-family: var(--font-display-italic);
+  font-size: calc(var(--text-2xl) * var(--italic-scale));
   font-style: italic;
   color: var(--color-primary-dark);
 }

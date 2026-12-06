@@ -34,7 +34,12 @@ Generado con el skill `ui-ux-pro-max` (estilo **Swiss Modernism 2.0**, editorial
 
 - **Colores:** primario taupe `#a89272` (del logo), fondo crema `#faf5f2`, texto carbón `#1c1a17`,
   acento dorado `#9a6b2f`, secciones oscuras `#1c1a17`. Siempre usar las custom properties `--color-*`, no hex sueltos.
-- **Tipografía:** *Playfair Display* (títulos, serif) + *Inter* (cuerpo), vía Google Fonts (`index.html`).
+- **Tipografía:** *Playfair Display* (títulos, serif) + *Inter* (cuerpo) + *EB Garamond* (**solo cursivas**),
+  vía Google Fonts (`index.html`). La cursiva es otra familia a propósito: la `f` de Playfair Display Italic
+  remata en plano a −0.188 em y se lee como cortada; la de EB Garamond baja a −0.290 em y se afina. Se usa con
+  el token `--font-display-italic`, y donde convive con Playfair hay que subirle el cuerpo con `--italic-scale`
+  (1.18), porque su altura de x es 0.407 em frente a 0.514 em. Dos sitios la usan: `.hero__line--italic` y
+  `.marquee__item`. Si se añade un tercero, usar el token, nunca `font-style: italic` sobre `--font-display`.
 - **Espaciado:** escala espaciosa `--space-1..7` (0.5rem → 9rem).
 - **Motion tokens:** `--dur-fast/med/slow`, `--ease-out/in/in-out` — mismo ritmo en GSAP y motion-v.
 - **Utilidades globales** (en `style.css`): `.container`, `.section`, `.section--dark`, `.label` (marcador
@@ -159,10 +164,12 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
 - **SplitText / máscara:** el reveal usa una máscara `overflow:hidden` **por palabra** (no por letra)
   con `padding-block: 0.35em; margin-block: -0.35em`, para no recortar ascendentes/descendentes de la itálica de
   Playfair. No reducir ese padding. Tres cosas van atadas entre sí:
-  - `START = 135` (y el `translateY(135%)` del CSS, que debe coincidir) es el desplazamiento inicial de cada letra.
-    Tiene que dejarla por debajo del borde de la máscara, que está 0.35em **más abajo** que la línea de texto. Con el
-    112% anterior la tinta de los ascendentes asomaba 2.2px en los títulos de página (`line-height: 1.1`) y se veía
-    una barra oscura bajo el titular durante todo el `delay`. Si se toca el padding o el `line-height`, recalcular.
+  - `startPercent()` calcula el desplazamiento inicial de cada letra a partir del `line-height` y el padding
+    reales de su máscara, en vez de fijarlo. Tiene que dejarla por debajo del borde de la máscara, que está
+    0.35em **más abajo** que la línea de texto. Con el 112% fijo de antes la tinta de los ascendentes asomaba
+    2.2px en los títulos de página (`line-height: 1.1`) y se veía una barra oscura bajo el titular durante todo
+    el `delay`; y un 135% fijo se habría quedado corto en la línea en cursiva, que lleva el interlineado aún más
+    apretado. El `translateY(165%)` del CSS es solo el estado previo a que arranque GSAP: holgado a propósito.
   - El `watch(() => props.text)` re-lanza la animación al cambiar de idioma. Sin él, Vue reutilizaba los `<span>`
     que ya existían pero creaba los sobrantes con el transform del CSS: en el home se quedaban 14 de 30 letras
     escondidas para siempre al pasar a inglés.
