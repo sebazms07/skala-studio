@@ -34,12 +34,13 @@ Generado con el skill `ui-ux-pro-max` (estilo **Swiss Modernism 2.0**, editorial
 
 - **Colores:** primario taupe `#a89272` (del logo), fondo crema `#faf5f2`, texto carbón `#1c1a17`,
   acento dorado `#9a6b2f`, secciones oscuras `#1c1a17`. Siempre usar las custom properties `--color-*`, no hex sueltos.
-- **Tipografía:** *Playfair Display* (títulos, serif) + *Inter* (cuerpo) + *EB Garamond* (**solo cursivas**),
-  vía Google Fonts (`index.html`). La cursiva es otra familia a propósito: la `f` de Playfair Display Italic
-  remata en plano a −0.188 em y se lee como cortada; la de EB Garamond baja a −0.290 em y se afina. Se usa con
-  el token `--font-display-italic`, y donde convive con Playfair hay que subirle el cuerpo con `--italic-scale`
-  (1.18), porque su altura de x es 0.407 em frente a 0.514 em. Dos sitios la usan: `.hero__line--italic` y
-  `.marquee__item`. Si se añade un tercero, usar el token, nunca `font-style: italic` sobre `--font-display`.
+- **Tipografía:** *Playfair Display* (títulos y cursivas, serif) + *Inter* (cuerpo), vía Google Fonts
+  (`index.html`). La cursiva se usa en dos sitios: `.hero__line--italic` y `.marquee__item`.
+  La `f` itálica de Playfair Display remata en plano a −0.188 em y se lee como cortada; **es el diseño del
+  glifo**, no un recorte, y está comprobado leyendo el contorno del binario. Se probó cambiarla por EB
+  Garamond (−0.290 em, afinada) y se descartó; si vuelve a plantearse, el cambio son dos líneas, pero hay que
+  compensar el cuerpo con un factor ~1.18 (su altura de x es 0.407 em frente a 0.514 em) y dividir el
+  `line-height` por ese mismo factor para no descuadrar las tres líneas del titular.
 - **Espaciado:** escala espaciosa `--space-1..7` (0.5rem → 9rem).
 - **Motion tokens:** `--dur-fast/med/slow`, `--ease-out/in/in-out` — mismo ritmo en GSAP y motion-v.
 - **Utilidades globales** (en `style.css`): `.container`, `.section`, `.section--dark`, `.label` (marcador
@@ -163,12 +164,17 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
   "Invalid linked format". Escaparlo como `{'@'}` (ej. placeholders de email en `contact.form.emailPh`).
 - **SplitText / máscara:** el reveal usa una máscara `overflow:hidden` **por palabra** (no por letra), con
   relleno en los cuatro lados y margen negativo que lo compensa. No reducir ese relleno. Cuatro cosas atadas:
-  - `padding-inline: 0.3em` es lo que impide que se recorte **la cola de la `f` itálica**, que barre hacia la
-    izquierda y se sale del ancho de su palabra (en EB Garamond, 0.196em). Sin él, el `overflow` la segaba en
-    seco y parecía que la `f` estuviera cortada. El bug llevaba ahí desde el principio y no se notaba porque la
-    `f` de Playfair Display Italic casi no se sale (−0.028em). Se comprueba con un diff de píxeles entre la
-    página con `overflow:hidden` y con `overflow:visible`; si difieren, algo se está recortando. Medir el vuelo
-    con `measureText().actualBoundingBoxLeft`, nunca a ojo ni solo con el descendente.
+  - `padding-inline: 0.3em` impide que se recorten los trazos de la itálica que **se salen del ancho de su
+    palabra**. La `f` de Playfair Display Italic vuela 0.244 em por la derecha, así que una palabra acabada en
+    `f` se segaría sin él. Se descubrió probando EB Garamond, cuya `f` vuela 0.196 em por la izquierda y salía
+    cortada en «la forma». Comprobarlo con un **diff de píxeles** entre la página con `overflow:hidden` y con
+    `overflow:visible`; si difieren, algo se está recortando. Medir el vuelo con
+    `measureText().actualBoundingBoxLeft` y `.actualBoundingBoxRight`, nunca a ojo ni solo con el descendente.
+  - **`will-change` lo pone y lo quita el script, nunca el CSS.** Con `will-change: transform` fijo en
+    `.st__char`, WebKit promociona cada letra a su propia capa y recorta la capa a la caja del elemento: en
+    Safari se comía los trazos que sobresalen (con EB Garamond, el gancho de la `f`). Chromium incluye ese
+    vuelo en los límites de la capa, así que **esto no se reproduce en Chromium ni lo detecta un diff de
+    píxeles hecho allí**: hay que mirarlo en Safari.
   - `padding-block: 0.35em` hace lo mismo con ascendentes y descendentes.
   - `startPercent()` calcula el desplazamiento inicial de cada letra a partir del `line-height` y el padding
     reales de su máscara, en vez de fijarlo. Tiene que dejarla por debajo del borde de la máscara, que está

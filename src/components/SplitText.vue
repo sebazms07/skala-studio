@@ -20,10 +20,9 @@ let tween = null
  * barra oscura bajo el titular durante todo el delay.
  *
  * Se calcula en vez de fijarse porque depende del interlineado de cada sitio
- * donde se use (el titular del hero y el de página no lo tienen igual, y la
- * línea en cursiva lo lleva aún más apretado para compensar el cuerpo mayor
- * de EB Garamond). El 8% extra cubre los ascendentes, cuya tinta rebasa la
- * caja de la letra por arriba.
+ * donde se use: el titular del hero (1.22) y el de página (1.1, heredado de
+ * la regla global de h1) no lo tienen igual. El 8% extra cubre los
+ * ascendentes, cuya tinta rebasa la caja de la letra por arriba.
  */
 function startPercent(char) {
   const cs = getComputedStyle(char)
@@ -108,10 +107,12 @@ onUnmounted(() => tween?.kill())
    posición del texto (el padding mete el contenido justo lo que el margen
    saca la caja).
    - Vertical: ascendentes y descendentes de las itálicas.
-   - Horizontal: la cola de la 'f' itálica barre hacia la izquierda y se sale
-     del ancho de la palabra. En EB Garamond sobresale 0.196em, y sin este
-     relleno el overflow la segaba en seco: era el corte que se veía en «la
-     forma». Medido con measureText().actualBoundingBoxLeft. */
+   - Horizontal: los trazos de la itálica se salen del ancho de su palabra.
+     La 'f' de Playfair Display Italic vuela 0.244em por la DERECHA, así que
+     una palabra acabada en 'f' se segaría sin este relleno. Se descubrió
+     probando EB Garamond, cuya 'f' vuela 0.196em por la izquierda y se veía
+     cortada en «la forma». Medir con measureText().actualBoundingBoxLeft y
+     .actualBoundingBoxRight, nunca a ojo. */
 .st__word {
   display: inline-block;
   overflow: hidden;

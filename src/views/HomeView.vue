@@ -228,12 +228,7 @@ const services = ['interior', 'architecture', 'furniture']
 }
 
 .hero__line--italic {
-  font-family: var(--font-display-italic);
   font-style: italic;
-  /* Compensa la altura de x menor de EB Garamond; el interlineado se divide
-     por el mismo factor para que las tres líneas sigan equiespaciadas. */
-  font-size: calc(1em * var(--italic-scale));
-  line-height: calc(1.22 / var(--italic-scale));
   color: var(--color-primary-dark);
 }
 

@@ -20,12 +20,6 @@
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
-  /* La cursiva es otra familia a propósito: la 'f' de Playfair Display Italic
-     remata en plano a -0.188em y se lee como cortada. EB Garamond baja a
-     -0.290em y la afina. Su altura de x es 0.407em frente a 0.514em, así que
-     allí donde convive con Playfair hay que subirle el cuerpo. */
-  --font-display-italic: 'EB Garamond', Georgia, serif;
-  --italic-scale: 1.18;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
