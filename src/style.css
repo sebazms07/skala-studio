@@ -79,15 +79,6 @@ body {
   overflow-x: hidden;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 img {
   display: block;
   max-width: 100%;

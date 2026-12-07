@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import gsap from 'gsap'
-import { stopScroll, startScroll } from '../composables/useLenis'
+import { stopScroll, startScroll } from '../composables/useScroll'
 import logo from '../assets/logo.png'
 
 const show = ref(!sessionStorage.getItem('skala-preloaded'))

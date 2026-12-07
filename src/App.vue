@@ -7,7 +7,7 @@ import TheNavbar from './components/TheNavbar.vue'
 import TheFooter from './components/TheFooter.vue'
 import ThePreloader from './components/ThePreloader.vue'
 import CustomCursor from './components/CustomCursor.vue'
-import { initLenis, scrollToTop } from './composables/useLenis'
+import { scrollToTop } from './composables/useScroll'
 
 gsap.registerPlugin(ScrollTrigger)
 const router = useRouter()
@@ -17,7 +17,6 @@ const reduced =
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 onMounted(() => {
-  initLenis()
   // SPA redirect from 404.html: navigate to stored path
   const redirect = sessionStorage.redirect
   if (redirect) {
@@ -36,7 +35,7 @@ function pageLeave(el, done) {
 }
 
 function pageEnter(el, done) {
-  scrollToTop(true)
+  scrollToTop()
   if (reduced || !curtain.value) {
     ScrollTrigger.refresh()
     return done()

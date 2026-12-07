@@ -3,7 +3,7 @@ import { ref, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { motion, AnimatePresence } from 'motion-v'
-import { stopScroll, startScroll } from '../composables/useLenis'
+import { stopScroll, startScroll } from '../composables/useScroll'
 import { applySeo } from '../composables/useSeo'
 import logo from '../assets/logo.png'
 

@@ -19,7 +19,7 @@ bilingüe (ES/EN), con animaciones fluidas y un **configurador 3D de cocina** in
 | i18n | vue-i18n 11 (`legacy: false`), ES por defecto + EN |
 | Animación declarativa | **motion-v** (Motion para Vue) — hover/press, stagger, `AnimatePresence` |
 | Animación scroll | **GSAP** + ScrollTrigger (reveals, parallax, split-text) |
-| Smooth scroll | **Lenis** |
+| Scroll | **Nativo**, sin librería (Lenis se quitó: ver Gotchas) |
 | 3D | **Three.js** (solo en el configurador, lazy-loaded) |
 | Estilos | CSS puro con design tokens en `src/style.css` (sin Tailwind) |
 
@@ -45,7 +45,7 @@ Generado con el skill `ui-ux-pro-max` (estilo **Swiss Modernism 2.0**, editorial
 - **Motion tokens:** `--dur-fast/med/slow`, `--ease-out/in/in-out` — mismo ritmo en GSAP y motion-v.
 - **Utilidades globales** (en `style.css`): `.container`, `.section`, `.section--dark`, `.label` (marcador
   editorial en mayúsculas), `.btn`/`.btn--primary`/`.btn--outline`, `.link-line` (subrayado animado),
-  `.img-frame` (zoom en hover), `.grain` (overlay de ruido SVG).
+  `.img-frame` (zoom en hover), `.global-grain` (overlay de ruido SVG fijo sobre toda la página, en `App.vue`).
 
 El design system persistido del skill vive en `design-system/` (referencia, no se importa en código).
 
@@ -63,7 +63,7 @@ src/
 ├── data/projects.js        # 9 proyectos reales del cliente (6 publicados) + getProject/getAdjacent
 ├── assets/projects/<slug>/ # fotos del cliente optimizadas (1600 px, JPEG q62)
 ├── composables/
-│   ├── useLenis.js         # smooth scroll global (initLenis, scrollToTop, stop/start)
+│   ├── useScroll.js        # scrollToTop, stopScroll/startScroll (scroll nativo)
 │   ├── useReveal.js        # GSAP ScrollTrigger por vista con gsap.context + cleanup
 │   └── useKitchenScene.js  # escena Three.js del configurador (init/updateConfig/dispose)
 ├── components/
@@ -99,6 +99,9 @@ src/
   coreografías complejas.
 - **Efectos canvas/WebGL:** patrón de `AuroraShader.vue` — pausar con `IntersectionObserver`, limpiar en
   `onUnmounted`, fallback si no hay WebGL, respetar `prefers-reduced-motion`.
+- **Bucles `requestAnimationFrame`:** que solo corran mientras hay algo que mover. `HeroSpotlight.vue` es el
+  modelo: se para al alcanzar el cursor, vuelve a arrancar con el siguiente `pointermove` y no corre con el
+  hero fuera de pantalla. Antes giraba 60 veces por segundo siempre, incluso 3.000 px por debajo del hero.
 
 ---
 
@@ -190,6 +193,17 @@ Deploy automático vía **GitHub Actions** en cada push a `main` (`.github/workf
     que ya existían pero creaba los sobrantes con el transform del CSS: en el home se quedaban 14 de 30 letras
     escondidas para siempre al pasar a inglés.
   - El stagger usa `{ amount }` acotado a 0.9s, no un `each` fijo: el titular de `/estudio` (91 letras) tardaba 3.5s.
+- **Scroll nativo, sin smooth scroll.** Hubo Lenis con `duration: 1.1` y se quitó porque el scroll se notaba
+  lento, sobre todo en Safari. Medido con un gesto de trackpad simulado de 549 px: la página llegaba a ir
+  **224 px por detrás del dedo** y seguía deslizándose **0,74 s** después del último evento, sumando su inercia a
+  la del trackpad. `lerp: 0.1` (el valor por defecto de Lenis) daba lo mismo; `lerp: 0.18` lo reducía a la
+  mitad. Se probaron las variantes en Safari y se eligió el nativo, que además en Safari corre en su propio
+  hilo. Contrapartida conocida: el parallax (`data-parallax`, `scrub: true`) puede ir un fotograma por detrás
+  del contenido en Safari; si se nota, probar `scrub: 0.3` antes de volver a meter un smooth scroll.
+- **Rendimiento: medir en Safari, no en Chromium.** Chromium y WebKit de Playwright aguantan 60 fps con todos
+  los efectos del hero; Safari se comporta distinto (lo demostró el recorte de la `f`, que WebKit de Playwright
+  tampoco reproduce). Para medir de verdad, una sonda temporal que muestre los fps en pantalla y se lea con una
+  captura de la ventana de Safari.
 - **Three.js:** `PCFSoftShadowMap` está deprecado → usar `PCFShadowMap`. Disponer SIEMPRE geometrías, materiales y
   texturas en teardown (ya implementado en `dispose()`), y `gsap.killTweensOf` de la cámara.
 - **FOV móvil:** en portrait el FOV horizontal se estrecha; `useKitchenScene` sube el FOV vertical a 58 cuando `w/h < 0.9`.
