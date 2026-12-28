@@ -35,6 +35,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Web en pausa: todas las rutas muestran fuera-de-servicio/404.html.
+      # Para volver a mostrar el sitio, borra este paso y haz push a main.
+      - name: Modo fuera de servicio
+        run: |
+          cp fuera-de-servicio/404.html dist/index.html
+          cp fuera-de-servicio/404.html dist/404.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

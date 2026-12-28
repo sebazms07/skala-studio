@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>404 · Skala Studio en renovación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --crema:#faf5f2; --carbon:#1c1a17; --taupe:#a89272; --oro:#9a6b2f; --linea:rgba(168,146,114,.22); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body {
+    background:var(--crema); color:var(--carbon); font-family:Inter,system-ui,sans-serif;
+    background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
+    background-size:32px 32px; display:flex; flex-direction:column; min-height:100vh; overflow-x:hidden;
+  }
+  .cinta { background:repeating-linear-gradient(-45deg,#e9b949 0 28px,var(--carbon) 28px 56px); height:34px; position:relative; }
+  .cinta span { position:absolute; inset:0; margin:auto; width:max-content; height:max-content; background:var(--carbon); color:#e9b949;
+    font:500 12px/1 Inter,sans-serif; letter-spacing:.3em; padding:7px 14px; text-transform:uppercase; }
+  main { flex:1; display:grid; place-items:center; padding:48px 24px; }
+  .caja { max-width:640px; text-align:center; }
+  .num { font-family:"Playfair Display",serif; font-weight:500; font-size:clamp(110px,24vw,220px); line-height:.9; letter-spacing:-.02em; position:relative; display:inline-block; }
+  .num .cero { font-style:italic; color:var(--taupe); }
+  .cota { display:flex; align-items:center; gap:10px; color:var(--taupe); font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:18px auto 30px; width:min(420px,100%); }
+  .cota::before,.cota::after { content:""; flex:1; height:1px; background:var(--taupe); }
+  h1 { font-family:"Playfair Display",serif; font-style:italic; font-weight:400; font-size:clamp(28px,5vw,42px); margin-bottom:16px; }
+  p { font-size:17px; line-height:1.6; color:#4a443c; max-width:480px; margin:0 auto 10px; }
+  .grua { width:min(320px,90%); margin:36px auto 0; display:block; opacity:.85; }
+  .grua .gancho { animation:balanceo 3.2s ease-in-out infinite; transform-origin:221px 52px; transform-box:view-box; }
+  @keyframes balanceo { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+  .grua .baliza { animation:parpadeo 1.6s steps(1) infinite; }
+  @keyframes parpadeo { 50%{opacity:.15} }
+  @media (prefers-reduced-motion:reduce){ .grua .gancho,.grua .baliza{animation:none} }
+  footer { text-align:center; font-size:12px; color:var(--taupe); letter-spacing:.15em; text-transform:uppercase; padding:18px; }
+</style>
+</head>
+<body>
+  <div class="cinta"><span>En renovación</span></div>
+  <main>
+    <div class="caja">
+      <div class="num">4<span class="cero">0</span>4</div>
+      <div class="cota"><span>Página no encontrada</span></div>
+      <h1>Este proyecto está en renovación.</h1>
+      <p>Volvemos pronto.</p>
+      <svg class="grua" viewBox="0 0 300 240" fill="none" stroke="#a89272" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <path d="M8 232H292" stroke-width="2"/>
+  <path d="M190 232V164M226 232V164M262 232V164M184 164H268M184 198H268" stroke-width="2.2"/>
+  <path d="M190 164V130M226 164V130M262 164V130M184 130H268" stroke-dasharray="4 4" opacity=".7"/>
+  <path d="M198 206h10v18h-10zM234 206h10v18h-10zM198 172h10v18h-10zM234 172h10v18h-10z" stroke-width="1.2" opacity=".8"/>
+  <rect x="90" y="216" width="40" height="16" fill="rgba(168,146,114,.18)"/>
+  <path d="M102 60V216M118 60V216" stroke-width="2"/>
+  <path d="M102 60L118 60M118 60L102 76M102 76L118 76M102 76L118 92M102 92L118 92M118 92L102 108M102 108L118 108M102 108L118 124M102 124L118 124M118 124L102 140M102 140L118 140M102 140L118 156M102 156L118 156M118 156L102 172M102 172L118 172M102 172L118 188M102 188L118 188M118 188L102 204M102 204L118 204" stroke-width="1"/>
+  <path d="M98 46h24v14h-24z" fill="rgba(168,146,114,.12)"/>
+  <path d="M122 47h16v13h-16z" fill="#faf5f2"/><path d="M125 50h10v5h-10z" fill="rgba(168,146,114,.35)" stroke-width="1"/>
+  <path d="M104 46L110 12L116 46" stroke-width="1.8"/><path d="M106 34h8M108 22h4" stroke-width="1"/>
+  <path d="M124 38H290M124 46H290M290 38V46" stroke-width="1.8"/>
+  <path d="M124 46L130 38M130 38L136 46M136 46L142 38M142 38L148 46M148 46L154 38M154 38L160 46M160 46L166 38M166 38L172 46M172 46L178 38M178 38L184 46M184 46L190 38M190 38L196 46M196 46L202 38M202 38L208 46M208 46L214 38M214 38L220 46M220 46L226 38M226 38L232 46M232 46L238 38M238 38L244 46M244 46L250 38M250 38L256 46M256 46L262 38M262 38L268 46M268 46L274 38M274 38L280 46M280 46L286 38M286 38L292 46" stroke-width="1"/>
+  <path d="M44 40H98M44 46H98M44 40V46" stroke-width="1.8"/>
+  <path d="M46 46L51 40M51 40L56 46M56 46L61 40M61 40L66 46M66 46L71 40M71 40L76 46M76 46L81 40M81 40L86 46M86 46L91 40M91 40L96 46M96 46L101 40M101 40L106 46" stroke-width="1"/>
+  <path d="M110 12L288 38M110 12L46 40" stroke-width="1"/>
+  <path d="M48 46h9v16h-9zM59 46h9v16h-9zM70 46h9v16h-9z" fill="rgba(168,146,114,.3)"/>
+  <circle cx="110" cy="10" r="2.4" fill="#9a6b2f" stroke="none" class="baliza"/>
+  <path d="M214 46h14v6h-14z" fill="rgba(168,146,114,.3)"/>
+  <g class="gancho">
+    <path d="M219 52V84M223 52V84" stroke-width="1"/>
+    <path d="M216 84h10v6h-10z" fill="rgba(168,146,114,.3)"/>
+    <path d="M221 90v4a4 4 0 1 1 -4 4" stroke-width="1.8"/>
+    <path d="M221 98L194 112M221 98L248 112" stroke-width="1"/>
+    <path d="M186 112h70v4h-70zM186 120h70v4h-70zM219 116v4" fill="rgba(168,146,114,.25)" stroke-width="1.2"/>
+  </g>
+</svg>
+    </div>
+  </main>
+  <footer>Skala Studio</footer>
+</body>
+</html>
